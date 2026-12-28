@@ -1,0 +1,4 @@
+interface:
+  display_name: "Admin And Permissions"
+  short_description: "Validate admin permissions and privileged actions"
+  default_prompt: "Use $admin-and-permissions for privileged operations."

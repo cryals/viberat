@@ -1,0 +1,4 @@
+interface:
+  display_name: "Debugging"
+  short_description: "Trace failures and verify fixes with focused checks"
+  default_prompt: "Use $debugging and the nearest scoped AGENTS.md for this task."

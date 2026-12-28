@@ -1,0 +1,4 @@
+interface:
+  display_name: "ECS Basics"
+  short_description: "Apply ECS ownership and lifecycle conventions"
+  default_prompt: "Use $ecs-basics to map the subsystem before editing it."

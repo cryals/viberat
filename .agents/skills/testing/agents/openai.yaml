@@ -1,0 +1,4 @@
+interface:
+  display_name: "Testing"
+  short_description: "Select focused tests and validation commands"
+  default_prompt: "Use $testing and the nearest scoped AGENTS.md for this task."

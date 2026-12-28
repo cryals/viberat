@@ -1,0 +1,4 @@
+interface:
+  display_name: "Porting"
+  short_description: "Adapt feature ports and trace source history"
+  default_prompt: "Use $porting and the nearest scoped AGENTS.md for this task."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Logging And Errors"
+  short_description: "Handle failures and log useful diagnostics"
+  default_prompt: "Use $logging-and-errors for diagnostics and error handling."

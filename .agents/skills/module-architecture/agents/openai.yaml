@@ -1,0 +1,4 @@
+interface:
+  display_name: "Module Architecture"
+  short_description: "Choose project layers and dependency direction"
+  default_prompt: "Use $module-architecture and the nearest scoped AGENTS.md for this task."

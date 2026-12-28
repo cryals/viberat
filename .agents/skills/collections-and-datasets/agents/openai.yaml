@@ -1,0 +1,4 @@
+interface:
+  display_name: "Collections And Datasets"
+  short_description: "Maintain collections, datasets and their consumers"
+  default_prompt: "Use $collections-and-datasets for data-driven selection content."

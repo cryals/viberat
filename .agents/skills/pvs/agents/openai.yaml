@@ -1,0 +1,4 @@
+interface:
+  display_name: "Pvs"
+  short_description: "Review visibility and PVS filtering"
+  default_prompt: "Use $pvs and the nearest scoped AGENTS.md for this task."

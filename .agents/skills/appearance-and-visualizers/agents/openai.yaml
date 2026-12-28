@@ -1,0 +1,4 @@
+interface:
+  display_name: "Appearance And Visualizers"
+  short_description: "Map appearance data to sprite layers and visualizers"
+  default_prompt: "Use $appearance-and-visualizers and the nearest scoped AGENTS.md for this task."

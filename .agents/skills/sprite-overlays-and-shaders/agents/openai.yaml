@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sprite Overlays And Shaders"
+  short_description: "Manage sprites, shaders and overlay lifetimes"
+  default_prompt: "Use $sprite-overlays-and-shaders for complex client visuals."

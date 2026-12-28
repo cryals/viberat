@@ -1,0 +1,4 @@
+interface:
+  display_name: "Chemistry And Reagents"
+  short_description: "Handle reagents, solutions, reactions and containers"
+  default_prompt: "Use $chemistry-and-reagents for chemistry changes."

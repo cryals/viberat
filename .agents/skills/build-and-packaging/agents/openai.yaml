@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build And Packaging"
+  short_description: "Check project builds, CI and packaging"
+  default_prompt: "Use $build-and-packaging for project, workflow, and packaging changes."

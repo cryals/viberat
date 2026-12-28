@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prediction"
+  short_description: "Implement prediction and reconcile feedback"
+  default_prompt: "Use $prediction and the nearest scoped AGENTS.md for this task."

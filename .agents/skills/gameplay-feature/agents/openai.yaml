@@ -1,0 +1,4 @@
+interface:
+  display_name: "Gameplay Feature"
+  short_description: "Implement gameplay changes across affected layers"
+  default_prompt: "Use $gameplay-feature and the nearest scoped AGENTS.md for this task."

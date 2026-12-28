@@ -1,0 +1,4 @@
+interface:
+  display_name: "Performance"
+  short_description: "Investigate hot paths, allocations and update costs"
+  default_prompt: "Use $performance and the nearest scoped AGENTS.md for this task."

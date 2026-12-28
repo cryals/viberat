@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype Localization"
+  short_description: "Maintain prototype names and translated descriptions"
+  default_prompt: "Use $prototype-localization for prototype and FTL changes."

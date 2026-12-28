@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototypes"
+  short_description: "Define YAML prototypes and validate inheritance"
+  default_prompt: "Use $prototypes and the nearest scoped AGENTS.md for this task."

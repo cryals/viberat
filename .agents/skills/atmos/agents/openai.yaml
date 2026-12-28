@@ -1,0 +1,4 @@
+interface:
+  display_name: "Atmos"
+  short_description: "Review gases, pressure, atmos devices and hot paths"
+  default_prompt: "Use $atmos and the nearest scoped AGENTS.md for this task."

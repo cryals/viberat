@@ -1,0 +1,4 @@
+interface:
+  display_name: "Interaction Flow"
+  short_description: "Route interaction checks and authoritative actions"
+  default_prompt: "Use $interaction-flow and the nearest scoped AGENTS.md for this task."

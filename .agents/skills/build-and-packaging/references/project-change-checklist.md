@@ -1,0 +1,8 @@
+- project belongs to the correct module and solution group;
+- root namespace and assembly name match repository conventions;
+- references obey Shared/Server/Client direction;
+- module resources are loaded through the supported mechanism;
+- XAML or generated-code targets are configured when required;
+- verify relevant configurations, including DebugOpt for the build-and-test workflow and Release for release gates;
+- packaging contains required files exactly once;
+- CI uses the same commands documented in guidance.

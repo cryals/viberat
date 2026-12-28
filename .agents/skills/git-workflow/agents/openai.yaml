@@ -1,0 +1,4 @@
+interface:
+  display_name: "Git Workflow"
+  short_description: "Inspect Git changes, resolve conflicts and prepare PRs"
+  default_prompt: "Use $git-workflow for staging, commits, conflicts, and delivery."

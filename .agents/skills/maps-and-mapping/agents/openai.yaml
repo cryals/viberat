@@ -1,0 +1,4 @@
+interface:
+  display_name: "Maps And Mapping"
+  short_description: "Review map changes, entities and resource references"
+  default_prompt: "Use $maps-and-mapping for map and serialized placement work."
