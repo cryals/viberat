@@ -1,0 +1,22 @@
+ent-OrganAnimal =
+    .suffix = Животное
+
+ent-OrganAnimalLungs = { ent-OrganBaseLungs }
+    .suffix = { ent-OrganAnimal.suffix }
+
+    .desc = { "" }
+ent-OrganAnimalHeart = { ent-OrganBaseHeart }
+    .suffix = { ent-OrganAnimal.suffix }
+
+    .desc = { "" }
+ent-OrganAnimalStomach = { ent-OrganBaseStomach }
+    .suffix = { ent-OrganAnimal.suffix }
+
+    .desc = { "" }
+ent-OrganAnimalLiver = { ent-OrganBaseLiver }
+    .suffix = { ent-OrganAnimal.suffix }
+
+    .desc = { "" }
+ent-OrganAnimalKidneys = { ent-OrganBaseKidneys }
+    .suffix = { ent-OrganAnimal.suffix }
+    .desc = { "" }

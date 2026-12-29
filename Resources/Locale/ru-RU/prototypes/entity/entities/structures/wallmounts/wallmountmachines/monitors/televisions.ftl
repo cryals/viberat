@@ -1,0 +1,6 @@
+ent-WallmountTelevision = телевидение
+    .desc = Finally, some decent reception around here...
+    .suffix = развлечения
+
+ent-WallmountTelevisionFrame = телевизионный кадр
+    .desc = Ooh, flatscreen. Still, just a frame...

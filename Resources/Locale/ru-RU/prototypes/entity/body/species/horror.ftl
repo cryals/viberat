@@ -1,0 +1,87 @@
+ent-AppearanceHorror = Страшный вид
+
+ent-MobHorror = позорная мерзость
+    .desc = Его зияющая пасть, постоянно расширяющаяся, всепоглощающая масса плоти стоит перед вами.
+
+ent-OrganHorror =
+    .suffix = ужас
+
+ent-OrganHorrorTorso = { ent-OrganBaseTorso }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorHead = { ent-OrganBaseHead }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorArmLeft = { ent-OrganBaseArmLeft }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorArmRight = { ent-OrganBaseArmRight }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorHandLeft = { ent-OrganBaseHandLeft }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorHandRight = { ent-OrganBaseHandRight }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorLegLeft = { ent-OrganBaseLegLeft }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorLegRight = { ent-OrganBaseLegRight }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorFootLeft = { ent-OrganBaseFootLeft }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorFootRight = { ent-OrganBaseFootRight }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorBrain = { ent-OrganBaseBrain }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorEyes = { ent-OrganBaseEyes }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorTongue = { ent-OrganBaseTongue }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorAppendix = { ent-OrganBaseAppendix }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorEars = { ent-OrganBaseEars }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorLungs = { ent-OrganBaseLungs }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorHeart = { ent-OrganBaseHeart }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorStomach = { ent-OrganBaseStomach }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorLiver = { ent-OrganBaseLiver }
+    .suffix = { ent-OrganHorror.suffix }
+
+    .desc = { "" }
+ent-OrganHorrorKidneys = { ent-OrganBaseKidneys }
+    .suffix = { ent-OrganHorror.suffix }
+    .desc = { "" }

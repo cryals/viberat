@@ -1,0 +1,6 @@
+ui-rules-header = Официальные правила сервера Wizard's Den
+ui-rules-header-rp = Официальные правила сервера Wizard’s Den Roleplay
+ui-rules-accept = Я ознакомился и согласен следовать правилам
+ui-rules-wait = Кнопка принятия будет разблокирована через { $time } секунд.
+ui-rules-button-home = В начало
+ui-rules-button-back = Назад

@@ -1,0 +1,87 @@
+ent-BookBase = книга
+    .desc = Книга в твердом переплете.
+
+ent-BaseGuidebook =
+    .suffix = путеводитель
+
+ent-BookSpaceEncyclopedia = Космическая энциклопедия
+    .desc = Энциклопедия, содержащая все знания мира. Автор неизвестен.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookTheBookOfControl = Книга контроля
+    .desc = Необходима для достижения робаста.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookBartendersManual = Руководство бармена
+    .desc = Это руководство забрызгано пивом.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookHowToCookForFortySpaceman = Как наготовить на сорок космонавтов
+    .desc = Книга о кулинарии, написанная космическим шеф-поваром.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookLeafLoversSecret = Секрет листолюба
+    .desc = Имеет стойкий аромат травки. Он мотивирует вас сеять и жать.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookEngineersHandbook = Справочник инженера
+    .desc = Справочник по инженерному делу, подготовленный НаноТрейзен.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookScientistsGuidebook = Справочник учёного
+    .desc = Путеводитель по миру науки, подготовленный НаноТрейзен.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookSecurity = Безопасность 101
+    .desc = Книга о безопасности на станции, подготовленная НаноТрейзен. Книга испачкана кровью. Похоже, что её больше использовали как оружие, чем как учебное пособие.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookHowToKeepStationClean = Как поддерживать чистоту на станции
+    .desc = Эта книга очень аккуратная.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookHowToRockAndStone = Пособие по камням и скалам
+    .desc = Очень дорогое оборудование, депонирование, обанкротившийся товар, херонкарлм, хероновский космический шахтёр, ху, хула, хула. хуа. хуа, горная порода и камень.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookMedicalReferenceBook = Медицинский справочник
+    .desc = Справочник по медицинскому делу, написанный престарелым врачом. Почерк едва различим.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookHowToSurvive = Как выжить
+    .desc = По иронии судьбы автор этой книги умер.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookChemicalCompendium = Химпендиум
+    .desc = Исчерпывающее руководство о химическом синтезе, написанное каким-то пожилым скелетом профессора.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookAILawCompendium = Я, робот
+    .desc = Справочник по всем способам, которыми синтетики могут выйти из строя. Автор: Айзек Крюзимов.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookSpaceLaw = Корпоративный закон
+    .desc = Набор правил НаноТрейзен для поддержания закона и порядка на своих космических станциях.
+    .suffix = { ent-BaseGuidebook.suffix }
+
+ent-BookRandom = книга
+
+    .desc = Каждая книга уникальна! Что таится в этой?
+    .suffix = Случайная обложка
+
+ent-BookRandomStory = книга
+
+    .desc = { ent-BookRandom.desc }
+    .suffix = Случайная обложка, случайная история
+
+ent-BookAtmosDistro = Руководство Ньютона по атмосу: Дистро
+    .desc = Поля усеяны бесконечными неразборчивыми заметками. Большая часть текста испещрена рукописными вопросительными знаками.
+
+ent-BookAtmosWaste = Руководство Ньютона по атмосу: Отходы
+    .desc = Поля усеяны бесконечными неразборчивыми заметками. Большая часть текста испещрена рукописными вопросительными знаками.
+
+ent-BookAtmosAirAlarms = Руководство Ньютона по атмосу: Воздушные сигнализации
+    .desc = Поля усеяны бесконечными неразборчивыми заметками. Большая часть текста испещрена рукописными вопросительными знаками.
+
+ent-BookAtmosVentsMore = Руководство Ньютона по атмосу: Вентиляция и многое другое
+    .desc = Поля усеяны бесконечными неразборчивыми заметками. Большая часть текста испещрена рукописными вопросительными знаками.

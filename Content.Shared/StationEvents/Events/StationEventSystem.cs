@@ -3,6 +3,7 @@ using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
+using Content.Shared.Localizations;
 using Content.Shared.Station.Systems;
 using Content.Shared.StationEvents.Components;
 using Robust.Shared.Audio.Systems;
@@ -50,7 +51,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
 
         // rat-edit start
         if (announcement == null && stationEvent.StartAnnouncement != null)
-            announcement = Loc.GetString(stationEvent.StartAnnouncement);
+            announcement = LocalizedText.Get(stationEvent.StartAnnouncement);
         if (announcement != null)
             ChatSystem.DispatchFilteredAnnouncement(allPlayersInGame, announcement, playSound: false, colorOverride: stationEvent.StartAnnouncementColor);
         // rat-edit end
@@ -92,7 +93,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
         Filter allPlayersInGame = Filter.Empty().AddWhere(GameTicker.UserHasJoinedGame);
 
         if (stationEvent.EndAnnouncement != null)
-            ChatSystem.DispatchFilteredAnnouncement(allPlayersInGame, Loc.GetString(stationEvent.EndAnnouncement), playSound: false, colorOverride: stationEvent.EndAnnouncementColor);
+            ChatSystem.DispatchFilteredAnnouncement(allPlayersInGame, LocalizedText.Get(stationEvent.EndAnnouncement), playSound: false, colorOverride: stationEvent.EndAnnouncementColor);
 
         Audio.PlayGlobal(stationEvent.EndAudio, allPlayersInGame, true);
     }
