@@ -11,3 +11,10 @@ Entries:
   id: 1
   time: '2026-12-29T11:54:51Z'
   url: https://github.com/ss14-art/viberat/pull/4
+- author: cryals
+  changes:
+  - type: Fix
+    message: Исправлено снятие и повторная укладка новых серых, белых и тёмных напольных плиток; добавлена локализация.
+  id: 2
+  time: '2026-12-29T12:45:39Z'
+  url: https://github.com/ss14-art/viberat/pull/13
