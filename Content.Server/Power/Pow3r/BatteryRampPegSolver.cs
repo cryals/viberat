@@ -10,17 +10,34 @@ namespace Content.Server.Power.Pow3r
 {
     public sealed class BatteryRampPegSolver : IPowerSolver
     {
+        // rat-edit start
+        private const int MinimumFilterGroupSize = 256;
+        private const int DensitySampleBatches = 32;
         private UpdateNetworkJob _networkJob;
         private bool _disableParallel;
+        private readonly bool _filterEmptyNetworks;
+        private readonly int _serialNetworkLimit;
+        private List<Network>? _retainedNetworks;
+        private List<int>? _emptyBatchStarts;
 
-        public BatteryRampPegSolver(bool disableParallel = false)
+        public BatteryRampPegSolver(bool disableParallel = false) : this(disableParallel, false)
+        {
+        }
+
+        // Opt-in from PowerNetSystem only. The standalone Pow3r simulator keeps
+        // the original behavior.
+        internal BatteryRampPegSolver(bool disableParallel, bool filterEmptyNetworks)
         {
             _disableParallel = disableParallel;
+            _filterEmptyNetworks = filterEmptyNetworks;
             _networkJob = new()
             {
                 Solver = this,
             };
+            if (filterEmptyNetworks)
+                _serialNetworkLimit = _networkJob.BatchSize * ((IParallelRobustJob) _networkJob).MinimumBatchParallel;
         }
+        // rat-edit end
 
         private sealed class HeightComparer : Comparer<Network>
         {
@@ -61,17 +78,163 @@ namespace Content.Server.Power.Pow3r
                 // TODO make GroupByNetworkDepth evaluate the TOTAL size of each layer (i.e. loads + chargers +
                 // suppliers + discharger) Then decide based on total layer size whether its worth parallelizing that
                 // layer?
-                _networkJob.Networks = group;
-                if (_disableParallel)
-                    parallel.ProcessSerialNow(_networkJob, group.Count);
-                else
-                    parallel.ProcessNow(_networkJob, group.Count);
+                // rat-edit start
+                var networks = _filterEmptyNetworks && parallel.ParallelProcessCount > 1
+                    ? PrepareNetworkGroup(group)
+                    : group;
+                _networkJob.Networks = networks;
+                try
+                {
+                    if (_disableParallel)
+                        parallel.ProcessSerialNow(_networkJob, networks.Count);
+                    else
+                        parallel.ProcessNow(_networkJob, networks.Count);
+                }
+                catch
+                {
+                    // If the scheduler throws rather than joining its workers,
+                    // never reuse a list they might still be reading.
+                    if (ReferenceEquals(networks, _retainedNetworks))
+                        _retainedNetworks = null;
+                    throw;
+                }
+
+                // ProcessNow is blocking on successful return. Do not retain
+                // network references across groups or topology changes.
+                if (ReferenceEquals(networks, _retainedNetworks))
+                    networks.Clear();
+                // rat-edit end
             }
 
             ClearBatteries(state);
 
             PowerSolverShared.UpdateRampPositions(frameTime, state);
         }
+
+        // rat-edit start
+        // A structurally empty network only writes +0 to its three aggregate
+        // fields in UpdateNetwork and never accesses another network, load,
+        // supply or battery, even if it previously contained one.
+        internal List<Network> PrepareNetworkGroup(List<Network> group)
+        {
+            // Keep the sequential debugging path and tiny layers unchanged.
+            if (!_filterEmptyNetworks || _disableParallel || group.Count < MinimumFilterGroupSize)
+                return group;
+
+            var batchSize = _networkJob.BatchSize;
+            if (!PassesDensityPreflight(group, batchSize))
+                return group;
+
+            var retained = _retainedNetworks ??= new();
+            retained.Clear();
+            var emptyBatchStarts = _emptyBatchStarts ??= new();
+            emptyBatchStarts.Clear();
+            var maxRetained = group.Count / 4;
+
+            // Re-evaluate the live membership each tick. Only omit whole
+            // original scheduler batches, preserving the original per-batch
+            // callback boundaries (including which members follow a failed one).
+            for (var start = 0; start < group.Count; start += batchSize)
+            {
+                var end = Math.Min(start + batchSize, group.Count);
+                var isEmpty = true;
+                for (var i = start; i < end; i++)
+                {
+                    var network = group[i];
+                    if (network is null || network.Loads is null || network.Supplies is null ||
+                        network.BatteryLoads is null || network.BatterySupplies is null)
+                        return Fallback();
+
+                    isEmpty &= network.Loads.Count == 0 && network.Supplies.Count == 0 &&
+                        network.BatteryLoads.Count == 0 && network.BatterySupplies.Count == 0;
+                }
+
+                if (isEmpty)
+                {
+                    emptyBatchStarts.Add(start);
+                    continue;
+                }
+
+                // Require at least 75% of the original items to be omitted.
+                // Abort early for dense layers, before resetting any network.
+                if (retained.Count + (end - start) > maxRetained)
+                    return Fallback();
+
+                for (var i = start; i < end; i++)
+                    retained.Add(group[i]);
+            }
+
+            // Do not turn a parallel job with exception handling around each
+            // batch into a direct serial callback with different error behavior.
+            if (retained.Count > 0 && retained.Count <= _serialNetworkLimit)
+                return Fallback();
+
+            // Reset the omitted, entirely empty batches. Retained batches,
+            // including their empty members and the partial tail, are unchanged.
+            foreach (var start in emptyBatchStarts)
+            {
+                var end = Math.Min(start + batchSize, group.Count);
+                for (var i = start; i < end; i++)
+                {
+                    var network = group[i];
+                    network.LastCombinedLoad = 0f;
+                    network.LastCombinedSupply = 0f;
+                    network.LastCombinedMaxSupply = 0f;
+                }
+            }
+
+            emptyBatchStarts.Clear();
+            return retained;
+
+            List<Network> Fallback()
+            {
+                retained.Clear();
+                emptyBatchStarts.Clear();
+                return group;
+            }
+        }
+        // rat-edit end
+
+        // rat-edit start
+        // A cheap rejection-only probe before allocating or filling scratch
+        // lists. A passing sample is never sufficient to filter: the full
+        // membership scan and removal threshold still decide that.
+        private static bool PassesDensityPreflight(List<Network> group, int batchSize)
+        {
+            var batchCount = 1 + (group.Count - 1) / batchSize;
+            var samples = Math.Min(DensitySampleBatches, batchCount);
+            var nonemptyLimit = samples / 4;
+            var nonempty = 0;
+
+            for (var sample = 0; sample < samples; sample++)
+            {
+                // Evenly sample original scheduler callbacks including the
+                // first and final (possibly partial) batch.
+                var batch = samples == 1 ? 0 : (int) ((long) sample * (batchCount - 1) / (samples - 1));
+                var start = batch * batchSize;
+                var end = Math.Min(start + batchSize, group.Count);
+                var isEmpty = true;
+
+                for (var i = start; i < end; i++)
+                {
+                    var network = group[i];
+                    if (network is null || network.Loads is null || network.Supplies is null ||
+                        network.BatteryLoads is null || network.BatterySupplies is null)
+                        return false;
+
+                    isEmpty &= network.Loads.Count == 0 && network.Supplies.Count == 0 &&
+                        network.BatteryLoads.Count == 0 && network.BatterySupplies.Count == 0;
+                }
+
+                // At least 75% of the sampled batches must be entirely empty.
+                // Dense groups can fail as soon as passing becomes impossible.
+                if (!isEmpty && ++nonempty > nonemptyLimit)
+                    return false;
+            }
+
+            return true;
+        }
+        // rat-edit end
 
         private void ClearLoadsAndSupplies(PowerState state)
         {
