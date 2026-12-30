@@ -203,20 +203,6 @@ public sealed partial class OptionsTabControlRow : Control
         Initialize();
     }
 
-    // rat-edit start
-    /// <summary>
-    /// Updates the settings buttons and option labels without applying or resetting edits.
-    /// </summary>
-    public void ReloadLocalization()
-    {
-        DefaultButton.Text = _loc.GetString("ui-options-default");
-        ResetButton.Text = _loc.GetString("ui-options-reset-all");
-        ApplyButton.Text = _loc.GetString("ui-options-apply");
-        foreach (var option in _options)
-            option.ReloadLocalization();
-    }
-    // rat-edit end
-
     /// <summary>
     /// Called by <see cref="BaseOption"/> to signal that an option's value changed through user interaction.
     /// </summary>
