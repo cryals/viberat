@@ -41,7 +41,7 @@ namespace Content.Server.Power.EntitySystems
             base.Initialize();
 
             UpdatesAfter.Add(typeof(NodeGroupSystem));
-            _solver = new(_cfg.GetCVar(CCVars.DebugPow3rDisableParallel), filterEmptyNetworks: true); // rat-edit
+            _solver = new(_cfg.GetCVar(CCVars.DebugPow3rDisableParallel));
 
             SubscribeLocalEvent<ApcPowerReceiverComponent, MapInitEvent>(ApcPowerReceiverMapInit);
             SubscribeLocalEvent<ApcPowerReceiverComponent, ComponentInit>(ApcPowerReceiverInit);
@@ -70,7 +70,7 @@ namespace Content.Server.Power.EntitySystems
 
         private void DebugPow3rDisableParallelChanged(bool val)
         {
-            _solver = new(val, filterEmptyNetworks: true); // rat-edit
+            _solver = new(val);
         }
 
         private void ApcPowerReceiverMapInit(Entity<ApcPowerReceiverComponent> ent, ref MapInitEvent args)
