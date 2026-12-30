@@ -85,6 +85,8 @@ Run repository, remote, upstream, owner-tag, and edit-marker discovery only when
 * edit markers
 * repository automation
 
+For PR delivery, including tasks limited to owner-local `_Rat/` files, perform only the repository, remote, base, fork, and permission checks needed to deliver the requested PR and its authorized media. Follow [PR branch and fork selection](.agents/rules/git-safety.md#pr-branch-and-fork-selection) and [PR media evidence](.agents/rules/review-and-handoff.md#pr-media-evidence). This exception does not authorize a full repository or owner-tag audit.
+
 When required, use targeted identity checks:
 
 ```powershell
@@ -189,6 +191,8 @@ Do not include large successful build or test logs in model context. Preserve th
 When a command fails, narrow the output to the first actionable errors before further analysis.
 
 ## Delivery
+
+For a requested PR, follow [PR branch and fork selection](.agents/rules/git-safety.md#pr-branch-and-fork-selection) and [PR media evidence](.agents/rules/review-and-handoff.md#pr-media-evidence). Do not commit review-only screenshots or generated evidence to the task branch.
 
 Before reporting completion, verify only the surfaces touched by the task:
 
