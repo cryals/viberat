@@ -18,6 +18,7 @@ namespace Content.Client.Clickable
             "/Textures/LobbyScreens",
             "/Textures/Parallaxes",
             "/Textures/Logo",
+            "/Textures/_Rat/Logo", // rat-edit
         };
 
         private const float Threshold = 0.1f;
