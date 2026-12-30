@@ -1,5 +1,7 @@
 defaultWindowTitle: Ratgore
-windowIconSet: /Textures/Logo/icon
-splashLogo: /Textures/Logo/logo.png
+# // rat-edit start
+windowIconSet: /Textures/_Rat/Logo/icon
+splashLogo: /Textures/_Rat/Logo/logo.png
+# // rat-edit end
 
 # PJB PLEASE
