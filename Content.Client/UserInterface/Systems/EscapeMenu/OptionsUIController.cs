@@ -67,15 +67,4 @@ public sealed partial class OptionsUIController : UIController
             OpenWindow();
         }
     }
-
-    // rat-edit start
-    /// <summary>
-    /// Updates the settings window for the current language if it is already open.
-    /// </summary>
-    public void ReloadLocalization()
-    {
-        if (_optionsWindow is { Disposed: false, IsOpen: true })
-            _optionsWindow.ReloadLocalization();
-    }
-    // rat-edit end
 }
