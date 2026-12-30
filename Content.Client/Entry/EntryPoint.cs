@@ -40,9 +40,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Replays;
 using Robust.Shared.Timing;
 
-// rat-edit start
-using Content.Client.Localizations;
-// rat-edit end
+using Content.Client.Localizations; // rat-edit
 
 namespace Content.Client.Entry
 {

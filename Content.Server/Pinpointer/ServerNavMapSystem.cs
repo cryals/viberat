@@ -146,7 +146,7 @@ public sealed partial class ServerNavMapSystem : NavMapSystem
     {
         if (component.DefaultText != null && component.Text == null)
         {
-            component.Text = Content.Shared.Localizations.LocalizedText.Get(component.DefaultText.Value);
+            component.Text = Content.Shared.Localizations.LocalizedText.Get(component.DefaultText.Value); // rat-edit
             Dirty(uid, component);
         }
 

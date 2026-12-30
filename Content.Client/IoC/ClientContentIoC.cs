@@ -30,9 +30,7 @@ using Content.Shared.IoC;
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Players.RateLimiting;
 
-// rat-edit start
-using Content.Client.Localizations;
-// rat-edit end
+using Content.Client.Localizations; // rat-edit
 
 namespace Content.Client.IoC
 {

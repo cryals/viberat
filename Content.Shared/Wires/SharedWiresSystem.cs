@@ -85,17 +85,17 @@ public abstract partial class SharedWiresSystem : EntitySystem
             if (!component.Open)
             {
                 if (!string.IsNullOrEmpty(component.ExamineTextClosed))
-                    args.PushMarkup(Content.Shared.Localizations.LocalizedText.Get(component.ExamineTextClosed.Value));
+                    args.PushMarkup(Content.Shared.Localizations.LocalizedText.Get(component.ExamineTextClosed.Value)); // rat-edit
             }
             else
             {
                 if (!string.IsNullOrEmpty(component.ExamineTextOpen))
-                    args.PushMarkup(Content.Shared.Localizations.LocalizedText.Get(component.ExamineTextOpen.Value));
+                    args.PushMarkup(Content.Shared.Localizations.LocalizedText.Get(component.ExamineTextOpen.Value)); // rat-edit
 
                 if (TryComp<WiresPanelSecurityComponent>(uid, out var wiresPanelSecurity) &&
                     !string.IsNullOrEmpty(wiresPanelSecurity.Examine)) // rat-edit: an empty examine hint is optional
                 {
-                    args.PushMarkup(Content.Shared.Localizations.LocalizedText.Get(wiresPanelSecurity.Examine));
+                    args.PushMarkup(Content.Shared.Localizations.LocalizedText.Get(wiresPanelSecurity.Examine)); // rat-edit
                 }
             }
         }

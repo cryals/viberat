@@ -41,7 +41,7 @@ public sealed partial class ServerGameTicker
         if (!startAttempt.Cancelled)
             return true;
 
-        var presetTitle = CurrentPreset != null ? Content.Shared.Localizations.LocalizedText.Get(CurrentPreset.ModeTitle) : string.Empty;
+        var presetTitle = CurrentPreset != null ? Content.Shared.Localizations.LocalizedText.Get(CurrentPreset.ModeTitle) : string.Empty; // rat-edit
 
         void FailedPresetRestart()
         {
@@ -74,7 +74,7 @@ public sealed partial class ServerGameTicker
                     _chatManager.SendAdminAnnouncement(
                         Loc.GetString("game-ticker-start-round-cannot-start-game-mode-fallback",
                             ("failedGameMode", presetTitle),
-                            ("fallbackMode", Content.Shared.Localizations.LocalizedText.Get(CurrentPreset?.ModeTitle ?? preset))));
+                            ("fallbackMode", Content.Shared.Localizations.LocalizedText.Get(CurrentPreset?.ModeTitle ?? preset)))); // rat-edit
                     RefreshLateJoinAllowed();
                     startFailed = false;
                     break;

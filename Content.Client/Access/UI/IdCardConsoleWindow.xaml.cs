@@ -69,7 +69,7 @@ public sealed partial class IdCardConsoleWindow : DefaultWindow
             }
 
             _jobPrototypeIds.Add(job.ID);
-            JobPresetOptionButton.AddItem(job.LocalizedName, _jobPrototypeIds.Count - 1);
+            JobPresetOptionButton.AddItem(job.LocalizedName, _jobPrototypeIds.Count - 1); // rat-edit
         }
 
         SelectAllButton.OnPressed += _ =>
@@ -121,7 +121,7 @@ public sealed partial class IdCardConsoleWindow : DefaultWindow
             return;
         }
 
-        JobTitleLineEdit.Text = job.LocalizedName;
+        JobTitleLineEdit.Text = job.LocalizedName; // rat-edit
         args.Button.SelectId(args.Id);
 
         SetAllAccess(false);

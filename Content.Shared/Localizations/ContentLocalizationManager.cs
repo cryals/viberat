@@ -27,9 +27,9 @@ namespace Content.Shared.Localizations
             @"mm"
         };
 
-        // rat-edit start
         public void Initialize()
         {
+            // rat-edit start
             var culture = CultureInfo.GetCultureInfo(DefaultCulture);
             var english = CultureInfo.GetCultureInfo(EnglishCulture);
             LoadCulture(culture);
@@ -38,8 +38,10 @@ namespace Content.Shared.Localizations
             _loc.SetCulture(culture);
             // Gameplay and persistence parse machine-readable numbers using invariant formatting.
             CultureInfo.CurrentCulture = CultureInfo.InvariantCulture;
+            // rat-edit end
         }
 
+        // rat-edit start
         /// <summary>Loads a locale and registers its content-specific Fluent functions once.</summary>
         public void LoadCulture(CultureInfo culture)
         {
@@ -48,6 +50,7 @@ namespace Content.Shared.Localizations
 
             if (!_initializedCultures.Add(culture.Name))
                 return;
+            // rat-edit end
 
             _loc.AddFunction(culture, "PRESSURE", FormatPressure);
             _loc.AddFunction(culture, "POWERWATTS", FormatPowerWatts);
@@ -57,8 +60,10 @@ namespace Content.Shared.Localizations
             _loc.AddFunction(culture, "UNITS", FormatUnits);
             _loc.AddFunction(culture, "TOSTRING", args => FormatToString(culture, args));
             _loc.AddFunction(culture, "LOC", FormatLoc);
+            // rat-edit start
             _loc.AddFunction(culture, "NATURALFIXED", args => FormatNaturalFixed(culture, args));
             _loc.AddFunction(culture, "NATURALPERCENT", args => FormatNaturalPercent(culture, args));
+            // rat-edit end
             _loc.AddFunction(culture, "PLAYTIME", FormatPlaytime);
 
 
@@ -67,13 +72,14 @@ namespace Content.Shared.Localizations
              * localization you should NOT modify these, instead add new functions specific to your language/culture.
              * This ensures the english translations continue to work as expected when fallbacks are needed.
              */
+            // rat-edit start
             if (culture.Name.Equals(EnglishCulture, StringComparison.OrdinalIgnoreCase))
             {
                 _loc.AddFunction(culture, "MAKEPLURAL", FormatMakePlural);
                 _loc.AddFunction(culture, "MANY", FormatMany);
             }
+            // rat-edit end
         }
-        // rat-edit end
 
         private ILocValue FormatMany(LocArgs args)
         {
@@ -89,20 +95,20 @@ namespace Content.Shared.Localizations
             }
         }
 
-        private ILocValue FormatNaturalPercent(CultureInfo culture, LocArgs args)
+        private ILocValue FormatNaturalPercent(CultureInfo culture, LocArgs args) // rat-edit
         {
             var number = ((LocValueNumber) args.Args[0]).Value * 100;
             var maxDecimals = (int)Math.Floor(((LocValueNumber) args.Args[1]).Value);
-            var formatter = (NumberFormatInfo)NumberFormatInfo.GetInstance(culture).Clone();
+            var formatter = (NumberFormatInfo)NumberFormatInfo.GetInstance(culture).Clone(); // rat-edit
             formatter.NumberDecimalDigits = maxDecimals;
             return new LocValueString(string.Format(formatter, "{0:N}", number).TrimEnd('0').TrimEnd(char.Parse(formatter.NumberDecimalSeparator)) + "%");
         }
 
-        private ILocValue FormatNaturalFixed(CultureInfo culture, LocArgs args)
+        private ILocValue FormatNaturalFixed(CultureInfo culture, LocArgs args) // rat-edit
         {
             var number = ((LocValueNumber) args.Args[0]).Value;
             var maxDecimals = (int)Math.Floor(((LocValueNumber) args.Args[1]).Value);
-            var formatter = (NumberFormatInfo)NumberFormatInfo.GetInstance(culture).Clone();
+            var formatter = (NumberFormatInfo)NumberFormatInfo.GetInstance(culture).Clone(); // rat-edit
             formatter.NumberDecimalDigits = maxDecimals;
             return new LocValueString(string.Format(formatter, "{0:N}", number).TrimEnd('0').TrimEnd(char.Parse(formatter.NumberDecimalSeparator)));
         }

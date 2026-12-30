@@ -42,7 +42,7 @@ public sealed partial class JobPrototype : IPrototype, IInheritingPrototype
     public string Name = string.Empty;
 
     [ViewVariables(VVAccess.ReadOnly)]
-    public string LocalizedName => Content.Shared.Localizations.LocalizedText.Get(Name);
+    public string LocalizedName => Content.Shared.Localizations.LocalizedText.Get(Name); // rat-edit
 
     /// <summary>
     /// The name of this job as displayed to players.

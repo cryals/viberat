@@ -75,8 +75,10 @@ public sealed partial class ServerGameTicker
                                 Loc.GetString("game-ticker-no-map-selected"));
         }
 
+        // rat-edit start
         var gmTitle = Content.Shared.Localizations.LocalizedText.Get((Decoy ?? preset).ModeTitle);
         var desc = Content.Shared.Localizations.LocalizedText.Get((Decoy ?? preset).Description);
+        // rat-edit end
         return Loc.GetString(
             RunLevel == GameRunLevel.PreRoundLobby
                 ? "game-ticker-get-info-preround-text"

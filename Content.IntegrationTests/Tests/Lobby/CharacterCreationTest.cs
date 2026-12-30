@@ -40,7 +40,7 @@ public sealed class CharacterCreationTest : GameTest
         HumanoidCharacterProfile profile = null!;
         await Client.WaitPost(() =>
         {
-            profile = HumanoidCharacterProfile.Random().WithName("Иван Петров");
+            profile = HumanoidCharacterProfile.Random().WithName("Иван Петров"); // rat-edit
             _cPrefManager.CreateCharacter(profile);
         });
         await RunTicksSync(5);
@@ -66,7 +66,7 @@ public sealed class CharacterCreationTest : GameTest
 
         await Client.WaitAssertion(() =>
         {
-            profile = HumanoidCharacterProfile.Random().WithName("Анна Волкова");
+            profile = HumanoidCharacterProfile.Random().WithName("Анна Волкова"); // rat-edit
             _cPrefManager.CreateCharacter(profile);
         });
         await RunTicksSync(5);
