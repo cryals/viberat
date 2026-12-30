@@ -15,6 +15,9 @@ public sealed class CompletedPathRequestTest : GameTest
     [SidedDependency(Side.Server)] private readonly SharedMapSystem _map = default!;
     [SidedDependency(Side.Server)] private readonly PathfindingSystem _pathfinding = default!;
 
+    /// <summary>
+    /// Ensures A* returns the seven corridor polygons in order and reports a missing destination as unreachable.
+    /// </summary>
     [Test]
     [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.PathfindingEnabled), true)]
     public async Task AStarReturnsExactlyTheSingleFloorCorridorInOrder()

@@ -16,6 +16,9 @@ public sealed class SteeringRoutePruningTest : GameTest
     [SidedDependency(Side.Server)] private NPCSteeringSystem _steering = default!;
     [SidedDependency(Side.Server)] private SharedTransformSystem _xform = default!;
 
+    /// <summary>
+    /// Ensures pruning a stale route prefix preserves the identity and order of all remaining polygons.
+    /// </summary>
     [Test]
     public async Task CollinearRemainingNodesAreNotSimplified()
     {

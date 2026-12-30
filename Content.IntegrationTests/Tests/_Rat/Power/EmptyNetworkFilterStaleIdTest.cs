@@ -1,6 +1,4 @@
 using System.Linq;
-using System.Collections.Generic;
-using System.Reflection;
 using System.Threading;
 using Content.IntegrationTests.Fixtures;
 using Content.IntegrationTests.Fixtures.Attributes;
@@ -17,6 +15,9 @@ public sealed class EmptyNetworkFilterStaleIdTest : GameTest
 {
     [SidedDependency(Side.Server)] private readonly IParallelManager _parallel = default!;
 
+    /// <summary>
+    /// Verifies the real scheduler preserves the legacy failure and skipped members of a compacted callback.
+    /// </summary>
     [Test]
     [RunOnSide(Side.Server)]
     [EnsureCVar(Side.Server, typeof(CVars), nameof(CVars.ThreadParallelCount), 4)]
@@ -60,14 +61,10 @@ public sealed class EmptyNetworkFilterStaleIdTest : GameTest
         EmptyNetworkFilterTest.AssertEqual(baseline, candidate);
         // Assert this stale-ID test actually reached the compacted scheduler
         // path, rather than passing only because the stricter probe fell back.
-        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-        var retained = typeof(BatteryRampPegSolver).GetField("_retainedNetworks", flags)!
-            .GetValue(candidateSolver) as List<Network>;
-        var job = typeof(BatteryRampPegSolver).GetField("_networkJob", flags)!.GetValue(candidateSolver)!;
-        Assert.That(retained, Is.Not.Null);
-        Assert.That(retained!.Capacity, Is.GreaterThan(0));
-        Assert.That(retained, Is.Empty);
-        Assert.That(job.GetType().GetField("Networks")!.GetValue(job), Is.SameAs(retained));
+        var scratch = candidateSolver.FilterScratchState;
+        Assert.That(scratch.RetainedCapacity, Is.GreaterThan(0));
+        Assert.That(scratch.RetainedCount, Is.EqualTo(0));
+        Assert.That(scratch.JobUsesRetained, Is.True);
 
         var nets = candidate.Networks.Values.ToArray();
         // 16..19 is one original 4-network callback: 16 runs, 17 throws,

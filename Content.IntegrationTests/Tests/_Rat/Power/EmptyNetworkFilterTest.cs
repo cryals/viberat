@@ -1,10 +1,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Reflection;
-using Content.IntegrationTests.Fixtures;
-using Content.IntegrationTests.Fixtures.Attributes;
 using Content.Server.Power.Pow3r;
-using Robust.Shared;
 using Robust.Shared.Threading;
 using Robust.UnitTesting;
 using static Content.Server.Power.Pow3r.PowerState;
@@ -16,6 +13,9 @@ public sealed class EmptyNetworkFilterTest
 {
     private static readonly float NegativeZero = BitConverter.Int32BitsToSingle(int.MinValue);
 
+    /// <summary>
+    /// Checks selection order, aggregate resets and callback boundaries at filtering thresholds.
+    /// </summary>
     [TestCase(255, 0, false)]
     [TestCase(256, 0, true)]
     [TestCase(256, 2, false)] // Two retained batches would run serially.
@@ -90,6 +90,9 @@ public sealed class EmptyNetworkFilterTest
         Assert.That(serialSolver.PrepareNetworkGroup(group), Is.SameAs(group));
     }
 
+    /// <summary>
+    /// Ensures rejected density samples skip scratch allocation and leave network aggregates untouched.
+    /// </summary>
     [TestCase("dense")]
     [TestCase("near-half")]
     [TestCase("sample-nine")]
@@ -133,12 +136,16 @@ public sealed class EmptyNetworkFilterTest
 
         var solver = new BatteryRampPegSolver(false, true);
         Assert.That(solver.PrepareNetworkGroup(group), Is.SameAs(group));
-        Assert.That(Scratch(solver, "_retainedNetworks"), Is.Null);
-        Assert.That(Scratch(solver, "_emptyBatchStarts"), Is.Null);
+        var scratch = solver.FilterScratchState;
+        Assert.That(scratch.RetainedCount, Is.Null);
+        Assert.That(scratch.EmptyBatchCount, Is.Null);
         foreach (var net in group)
             AssertStillSeeded(net);
     }
 
+    /// <summary>
+    /// Ensures a passing density sample cannot bypass the full-group selection threshold.
+    /// </summary>
     [Test]
     public void PassingBiasedProbeDoesNotOverrideFullScanThreshold()
     {
@@ -155,13 +162,16 @@ public sealed class EmptyNetworkFilterTest
 
         var solver = new BatteryRampPegSolver(false, true);
         Assert.That(solver.PrepareNetworkGroup(group), Is.SameAs(group));
-        Assert.That(Scratch(solver, "_retainedNetworks"), Is.Not.Null);
-        Assert.That((List<Network>) Scratch(solver, "_retainedNetworks")!, Is.Empty);
-        Assert.That((List<int>) Scratch(solver, "_emptyBatchStarts")!, Is.Empty);
+        var scratch = solver.FilterScratchState;
+        Assert.That(scratch.RetainedCount, Is.EqualTo(0));
+        Assert.That(scratch.EmptyBatchCount, Is.EqualTo(0));
         foreach (var net in group)
             AssertStillSeeded(net);
     }
 
+    /// <summary>
+    /// Verifies ordered compaction and exact resets for clustered and dispersed sparse membership.
+    /// </summary>
     [TestCase(false)]
     [TestCase(true)]
     public void ClusteredAndRandomSparseGroupsStillCompact(bool random)
@@ -201,10 +211,9 @@ public sealed class EmptyNetworkFilterTest
         }
     }
 
-    private static object Scratch(BatteryRampPegSolver solver, string name)
-        => typeof(BatteryRampPegSolver).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)!
-            .GetValue(solver);
-
+    /// <summary>
+    /// Preserves every retained member in its original callback, including those following a stale ID.
+    /// </summary>
     [Test]
     public void StaleIdCannotChangeTheRemainderOfItsOriginalSchedulerCallback()
     {
@@ -229,6 +238,9 @@ public sealed class EmptyNetworkFilterTest
         Assert.That(selected[6], Is.SameAs(group[14]));
     }
 
+    /// <summary>
+    /// Verifies malformed membership falls back without partial resets and preserves legacy error behavior.
+    /// </summary>
     [Test]
     public void MalformedMembershipFallsBackBeforeWrites()
     {
@@ -239,8 +251,9 @@ public sealed class EmptyNetworkFilterTest
         group[3].Loads.Add(new NodeId(2, 1));
         group[307].Loads = null!;
         Assert.That(solver.PrepareNetworkGroup(group), Is.SameAs(group));
-        Assert.That((List<Network>) Scratch(solver, "_retainedNetworks")!, Is.Empty);
-        Assert.That((List<int>) Scratch(solver, "_emptyBatchStarts")!, Is.Empty);
+        var scratch = solver.FilterScratchState;
+        Assert.That(scratch.RetainedCount, Is.EqualTo(0));
+        Assert.That(scratch.EmptyBatchCount, Is.EqualTo(0));
         foreach (var net in group)
             AssertStillSeeded(net);
 
@@ -254,6 +267,9 @@ public sealed class EmptyNetworkFilterTest
         AssertEqual(legacyState, candidateState);
     }
 
+    /// <summary>
+    /// Compares legacy and candidate state across membership changes when only one worker is available.
+    /// </summary>
     [Test]
     public void OneWorkerSolverRetainsLegacyBehaviorAcrossLiveMembershipAndStateChanges()
     {
@@ -511,42 +527,5 @@ public sealed class EmptyNetworkFilterTest
             else
                 Assert.That(y, Is.EqualTo(x), message);
         }
-    }
-}
-
-[TestFixture, NonParallelizable]
-public sealed class EmptyNetworkFilterParallelTest : GameTest
-{
-    [SidedDependency(Side.Server)] private readonly IParallelManager _parallel = default!;
-
-    [Test]
-    [RunOnSide(Side.Server)]
-    [EnsureCVar(Side.Server, typeof(CVars), nameof(CVars.ThreadParallelCount), 4)]
-    public void RealServerParallelSolverMatchesAndActuallyUsesCompactedBatches()
-    {
-        Assert.That(_parallel.ParallelProcessCount, Is.GreaterThan(1),
-            "This test must exercise the actual multi-worker path");
-        EmptyNetworkFilterTest.VerifyDifferential(_parallel);
-
-        var state = EmptyNetworkFilterTest.CreateState(512, 20, linkedBattery: false);
-        var baselineState = EmptyNetworkFilterTest.CreateState(512, 20, linkedBattery: false);
-        var candidate = new BatteryRampPegSolver(false, true);
-        candidate.Tick(.1f, state, _parallel);
-        new BatteryRampPegSolver().Tick(.1f, baselineState, _parallel);
-        EmptyNetworkFilterTest.AssertEqual(baselineState, state);
-
-        // A single eligible layer: verify the blocking scheduler actually received
-        // the retained scratch list (now empty after the successful join), not
-        // merely that the selection helper would have filtered it.
-        const BindingFlags flags = BindingFlags.Instance | BindingFlags.NonPublic;
-        var retained = typeof(BatteryRampPegSolver).GetField("_retainedNetworks", flags)!
-            .GetValue(candidate) as List<Network>;
-        var job = typeof(BatteryRampPegSolver).GetField("_networkJob", flags)!.GetValue(candidate)!;
-        var jobNetworks = job.GetType().GetField("Networks")!.GetValue(job);
-        Assert.That(retained, Is.Not.Null);
-        Assert.That(retained!.Capacity, Is.GreaterThan(0));
-        Assert.That(retained, Is.Empty);
-        Assert.That(jobNetworks, Is.SameAs(retained));
-        Assert.That(state.GroupedNets![0].Count, Is.EqualTo(512));
     }
 }

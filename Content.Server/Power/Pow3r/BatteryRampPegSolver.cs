@@ -13,8 +13,10 @@ namespace Content.Server.Power.Pow3r
         // rat-edit start
         private const int MinimumFilterGroupSize = 256;
         private const int DensitySampleBatches = 32;
+        // rat-edit end
         private UpdateNetworkJob _networkJob;
         private bool _disableParallel;
+        // rat-edit start
         private readonly bool _filterEmptyNetworks;
         private readonly int _serialNetworkLimit;
         private List<Network>? _retainedNetworks;
@@ -37,6 +39,14 @@ namespace Content.Server.Power.Pow3r
             if (filterEmptyNetworks)
                 _serialNetworkLimit = _networkJob.BatchSize * ((IParallelRobustJob) _networkJob).MinimumBatchParallel;
         }
+
+        /// <summary>
+        /// Reports scratch allocation, size and job identity without exposing the lists.
+        /// Inspect only while the synchronous solver is idle.
+        /// </summary>
+        internal (int? RetainedCount, int? RetainedCapacity, int? EmptyBatchCount, bool JobUsesRetained)
+            FilterScratchState => (_retainedNetworks?.Count, _retainedNetworks?.Capacity, _emptyBatchStarts?.Count,
+                _retainedNetworks != null && ReferenceEquals(_networkJob.Networks, _retainedNetworks));
         // rat-edit end
 
         private sealed class HeightComparer : Comparer<Network>
