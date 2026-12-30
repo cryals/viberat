@@ -79,8 +79,10 @@ public sealed class ChatHighlightTest : GameTest
         Assert.That(activeHighlights, Contains.Item("ling"));
         Assert.That(activeHighlights, Contains.Item("rev"));
         // Auto:
+        // rat-edit start
         Assert.That(activeHighlights, Contains.Item("Капитан"));
         Assert.That(activeHighlights, Contains.Item("(?<!\\w)кеп(?!\\w)"));
+        // rat-edit end
 
         // 5. Disable auto-fill highlights and verify auto-filled highlights are removed
         _configManager.SetCVar(CCVars.ChatAutoFillHighlights, false);
@@ -88,7 +90,7 @@ public sealed class ChatHighlightTest : GameTest
         activeHighlights = (List<string>)highlightsField.GetValue(chatController)!;
         Assert.That(activeHighlights, Contains.Item("ling"));
         Assert.That(activeHighlights, Contains.Item("rev"));
-        Assert.That(activeHighlights, Is.Not.Contains("Капитан"));
+        Assert.That(activeHighlights, Is.Not.Contains("Капитан")); // rat-edit
     }
 
     [Test]
@@ -153,7 +155,9 @@ public sealed class ChatHighlightTest : GameTest
         activeHighlights = (List<string>)highlightsField.GetValue(chatController)!;
         Assert.That(activeHighlights, Contains.Item("ling"));
         Assert.That(activeHighlights, Contains.Item("rev"));
+        // rat-edit start
         Assert.That(activeHighlights, Contains.Item("Капитан"));
         Assert.That(activeHighlights, Contains.Item("(?<!\\w)кеп(?!\\w)"));
+        // rat-edit end
     }
 }

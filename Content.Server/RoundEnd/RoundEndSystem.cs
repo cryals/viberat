@@ -203,7 +203,7 @@ namespace Content.Server.RoundEnd
             _chatSystem.DispatchGlobalAnnouncement(Loc.GetString(text,
                 ("time", time),
                 ("units", Loc.GetString(units))),
-                Content.Shared.Localizations.LocalizedText.Get(name),
+                Content.Shared.Localizations.LocalizedText.Get(name), // rat-edit
                 false,
                 null,
                 Color.Gold);

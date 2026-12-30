@@ -3,7 +3,7 @@ using Content.Shared.Chat;
 using Content.Shared.Database;
 using Content.Shared.GameTicking.Components;
 using Content.Shared.GameTicking.Rules;
-using Content.Shared.Localizations;
+using Content.Shared.Localizations; // rat-edit
 using Content.Shared.Station.Systems;
 using Content.Shared.StationEvents.Components;
 using Robust.Shared.Audio.Systems;
@@ -31,10 +31,10 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
     }
 
     /// <inheritdoc/>
-    // rat-edit start
     protected override void Added(Entity<T, GameRuleComponent> ent, ref GameRuleAddedEvent args)
-        => AnnounceAdded(ent, ref args, null);
+        => AnnounceAdded(ent, ref args, null); // rat-edit
 
+    // rat-edit start
     // Derived events can supply an already formatted announcement without overwriting the prototype key.
     protected void AnnounceAdded(Entity<T, GameRuleComponent> ent, ref GameRuleAddedEvent args, string? announcement)
     // rat-edit end
@@ -93,7 +93,7 @@ public abstract partial class StationEventSystem<T> : GameRuleSystem<T> where T 
         Filter allPlayersInGame = Filter.Empty().AddWhere(GameTicker.UserHasJoinedGame);
 
         if (stationEvent.EndAnnouncement != null)
-            ChatSystem.DispatchFilteredAnnouncement(allPlayersInGame, LocalizedText.Get(stationEvent.EndAnnouncement), playSound: false, colorOverride: stationEvent.EndAnnouncementColor);
+            ChatSystem.DispatchFilteredAnnouncement(allPlayersInGame, LocalizedText.Get(stationEvent.EndAnnouncement), playSound: false, colorOverride: stationEvent.EndAnnouncementColor); // rat-edit
 
         Audio.PlayGlobal(stationEvent.EndAudio, allPlayersInGame, true);
     }

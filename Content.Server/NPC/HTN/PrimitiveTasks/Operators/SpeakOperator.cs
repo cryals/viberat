@@ -65,7 +65,7 @@ public sealed partial class SpeakOperator : HTNOperator
         var speaker = blackboard.GetValue<EntityUid>(NPCBlackboard.Owner);
         _chat.TrySendInGameICMessage(
             speaker,
-            Content.Shared.Localizations.LocalizedText.Get(speechLocId),
+            Content.Shared.Localizations.LocalizedText.Get(speechLocId), // rat-edit
             InGameICChatType.Speak,
             hideChat: Hidden,
             hideLog: Hidden

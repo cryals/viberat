@@ -53,7 +53,7 @@ public sealed partial class PaperSystem : EntitySystem
     {
         if (!string.IsNullOrEmpty(entity.Comp.Content))
         {
-            SetContent(entity, Content.Shared.Localizations.LocalizedText.Get(entity.Comp.Content));
+            SetContent(entity, Content.Shared.Localizations.LocalizedText.Get(entity.Comp.Content)); // rat-edit
         }
     }
 

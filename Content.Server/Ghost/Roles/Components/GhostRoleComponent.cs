@@ -34,7 +34,7 @@ public sealed partial class GhostRoleComponent : Component
     [Access(typeof(GhostRoleSystem), Other = AccessPermissions.ReadWriteExecute)] // FIXME Friends
     public string RoleName
     {
-        get => Content.Shared.Localizations.LocalizedText.Get(_roleName);
+        get => Content.Shared.Localizations.LocalizedText.Get(_roleName); // rat-edit
         set
         {
             _roleName = value;
@@ -46,7 +46,7 @@ public sealed partial class GhostRoleComponent : Component
     [Access(typeof(GhostRoleSystem), Other = AccessPermissions.ReadWriteExecute)] // FIXME Friends
     public string RoleDescription
     {
-        get => Content.Shared.Localizations.LocalizedText.Get(_roleDescription);
+        get => Content.Shared.Localizations.LocalizedText.Get(_roleDescription); // rat-edit
         set
         {
             _roleDescription = value;
@@ -58,7 +58,7 @@ public sealed partial class GhostRoleComponent : Component
     [Access(typeof(GhostRoleSystem), Other = AccessPermissions.ReadWriteExecute)] // FIXME Friends
     public string RoleRules
     {
-        get => Content.Shared.Localizations.LocalizedText.Get(_roleRules);
+        get => Content.Shared.Localizations.LocalizedText.Get(_roleRules); // rat-edit
         set
         {
             _roleRules = value;

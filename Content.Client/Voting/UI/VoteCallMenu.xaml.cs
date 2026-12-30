@@ -256,9 +256,9 @@ namespace Content.Client.Voting.UI
                 {
                     var optionButton = new OptionButton();
                     int j = 0;
-                    foreach (var value in voteDropdown.Values)
+                    foreach (var value in voteDropdown.Values) // rat-edit
                     {
-                        optionButton.AddItem(value, j);
+                        optionButton.AddItem(value, j); // rat-edit
                         j++;
                     }
                     VoteOptionsButtonContainer.AddChild(optionButton);

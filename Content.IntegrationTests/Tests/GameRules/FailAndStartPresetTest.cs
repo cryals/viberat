@@ -66,6 +66,7 @@ public sealed class FailAndStartPresetTest : GameTest
 
     [SidedDependency(Side.Server)] private ServerGameTicker _sTicker = default!;
 
+    // rat-edit start
     [Test]
     [Description("Starts a fallback preset and resolves its localized title rather than its prototype ID.")]
     [EnsureCVar(Side.Server, typeof(CCVars), nameof(CCVars.GridFill), true)]
@@ -92,6 +93,7 @@ public sealed class FailAndStartPresetTest : GameTest
 
         await Server.WaitPost(() => _sTicker.SetGamePreset((GamePresetPrototype?)null));
     }
+    // rat-edit end
 
     /// <summary>
     /// Test that a nuke ops gamemode can start after failing to start once.
@@ -144,7 +146,7 @@ public sealed class FailAndStartPresetTest : GameTest
         }
 
         // Clear the preset override
-        await Server.WaitPost(() => _sTicker.SetGamePreset((GamePresetPrototype?)null));
+        await Server.WaitPost(() => _sTicker.SetGamePreset((GamePresetPrototype?)null)); // rat-edit
     }
 }
 

@@ -262,6 +262,6 @@ public sealed class NukeOpsTest : GameTest
                 "All nukies were deleted, but the round didn't end!");
         });
 
-        await Server.WaitPost(() => _sTicker.SetGamePreset((GamePresetPrototype?)null));
+        await Server.WaitPost(() => _sTicker.SetGamePreset((GamePresetPrototype?)null)); // rat-edit
     }
 }
