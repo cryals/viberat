@@ -12,8 +12,8 @@
     Snoring: 0
 
 - type: markingsGroup
+  parent: [Undergarments]
   id: CustomSpecies
-  parent: Undergarments
   limits:
     enum.HumanoidVisualLayers.Hair:
       limit: 1

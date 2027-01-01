@@ -197,7 +197,8 @@ namespace Content.Server.Preferences.Managers
                 antags.ToHashSet(),
                 traits.ToHashSet(),
                 loadouts
-            ) // rat-edit start
+            )
+            // rat-edit start
             // Legacy rows have no custom appearance. The optional JSON is independent of OrganMarkings.
             {
                 CustomSpecies = ReadCustomSpecies(profile),

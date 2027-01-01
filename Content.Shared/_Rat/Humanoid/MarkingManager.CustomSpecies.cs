@@ -6,11 +6,15 @@ namespace Content.Shared.Humanoid.Markings;
 
 public sealed partial class MarkingManager
 {
-    public static bool IsWing(MarkingPrototype prototype) =>
-        prototype.BodyPart == HumanoidVisualLayers.Tail && prototype.GroupWhitelist?.Contains("Moth") == true;
-
-    public const string CustomGroup = "CustomSpecies";
+    public static readonly ProtoId<MarkingsGroupPrototype> CustomGroup = "CustomSpecies";
+    private static readonly ProtoId<MarkingsGroupPrototype> MothGroup = "Moth";
     private HashSet<ProtoId<MarkingsGroupPrototype>>? _playableGroups;
+
+    /// <summary>
+    /// Returns true when the marking is a moth wing sharing the <see cref="HumanoidVisualLayers.Tail"/> layer.
+    /// </summary>
+    public static bool IsWing(MarkingPrototype prototype) =>
+        prototype.BodyPart == HumanoidVisualLayers.Tail && prototype.GroupWhitelist?.Contains(MothGroup) == true;
 
     private bool CanCustomize(MarkingsGroupPrototype group, Sex sex, MarkingPrototype prototype)
     {
@@ -24,7 +28,10 @@ public sealed partial class MarkingManager
             (prototype.GroupWhitelist == null || prototype.GroupWhitelist.Any(_playableGroups.Contains));
     }
 
-    // Rebuild using real organ layers so forged dictionary keys and forced flags cannot survive import.
+    /// <summary>
+    /// Rebuilds custom markings using real organ layers, validating eligibility, deduplicating entries,
+    /// allowing at most one tail and one wing on the shared tail layer, and clamping colors.
+    /// </summary>
     public Dictionary<HumanoidVisualLayers, List<Marking>> CleanCustomMarkings(
         Dictionary<HumanoidVisualLayers, List<Marking>> source, HashSet<HumanoidVisualLayers> layers, Sex sex)
     {

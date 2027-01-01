@@ -30,8 +30,7 @@ public sealed partial class TraitSystem : EntitySystem
             return;
         }
 
-        // rat-edit Validate the effective budget before Wizden grants any trait effects or equipment.
-        foreach (var traitId in GetSpawnTraits(args))
+        foreach (var traitId in GetSpawnTraits(args)) // rat-edit Validate the effective budget before granting trait effects or equipment.
         {
             if (!ProtoMan.TryIndex<TraitPrototype>(traitId, out var traitPrototype))
             {

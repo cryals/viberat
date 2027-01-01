@@ -25,8 +25,7 @@
                         </BoxContainer>
                     </ui:HighlightedContainer>
                 </BoxContainer>
-                <!-- // rat-edit start -->
-                <!-- CharacterSetupGui docks these original controls below the character list. -->
+                <!-- // rat-edit CharacterSetupGui docks this original container below the character list. -->
                 <BoxContainer Name="RandomizerTools" Orientation="Vertical">
                     <ui:HighlightedContainer>
                         <BoxContainer Orientation="Vertical">
@@ -49,7 +48,7 @@
                     </ui:HighlightedContainer>
                 </BoxContainer>
                 <!-- Import/Export -->
-                <BoxContainer Name="ProfileTools" Orientation="Vertical"> <!-- // rat-edit end -->
+                <BoxContainer Name="ProfileTools" Orientation="Vertical"> <!-- // rat-edit Docked below the character list. -->
                     <ui:HighlightedContainer Name="ProfileHighlight">
                         <BoxContainer Orientation="Vertical">
                             <Button Name="SaveButton" Text="{Loc 'humanoid-profile-editor-save-button'}"/>

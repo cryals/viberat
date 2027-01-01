@@ -57,6 +57,10 @@ public sealed partial class HumanoidProfileEditor
         private Vector2 _min = new(float.MaxValue);
         private Vector2 _max;
 
+        /// <summary>
+        /// Computes the non-transparent bounding box of a sprite frame in texture pixel coordinates.
+        /// Falls back to the full texture dimensions when a click map is unavailable.
+        /// </summary>
         public static UIBox2 MeasureSprite(IRsiStateLike icon, RsiDirection direction, Texture texture)
         {
             var size = texture.Size;
@@ -85,6 +89,9 @@ public sealed partial class HumanoidProfileEditor
             return right > left ? new UIBox2(left, top, right, bottom) : fallback;
         }
 
+        /// <summary>
+        /// Adds a sprite layer and expands the combined visible bounds using <paramref name="bounds"/> in texture pixel coordinates.
+        /// </summary>
         public void AddLayer(Texture texture, UIBox2 bounds)
         {
             _layers.Add(texture);

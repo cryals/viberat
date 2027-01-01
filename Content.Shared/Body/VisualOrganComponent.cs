@@ -19,10 +19,12 @@ public sealed partial class VisualOrganComponent : Component
     [DataField(required: true)]
     public Enum Layer;
 
+    // rat-edit start
     /// <summary>
     /// Prevents the base sex override from replacing the donor state until the original sprite is restored.
     /// </summary>
-    [DataField, AutoNetworkedField] public bool HasCustomSprite; // rat-edit
+    [DataField, AutoNetworkedField] public bool HasCustomSprite;
+    // rat-edit end
 
     /// <summary>
     /// The sprite data for the layer
@@ -75,4 +77,3 @@ public partial record struct OrganProfileData
     [DataField]
     public Color SkinColor = Color.White;
 }
-

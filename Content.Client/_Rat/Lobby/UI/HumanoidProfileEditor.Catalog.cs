@@ -23,11 +23,12 @@ public sealed partial class HumanoidProfileEditor
     private readonly List<CatalogEntry> _results = new();
     private readonly Dictionary<string, (Button Button, BoxContainer Row)> _categories = new();
     private bool _allowNone;
-    private int TileOffset => _allowNone ? 1 : 0;
     private CatalogEntry? _activeMark;
     private string _filter = "all";
     private int _firstRow = -1;
     private int _lastRow = -1;
+
+    private int TileOffset => _allowNone ? 1 : 0;
 
     private void InitializeCatalog()
     {
@@ -70,7 +71,7 @@ public sealed partial class HumanoidProfileEditor
         Filters.RemoveAllChildren();
         _categories.Clear();
         CloseColors();
-        if (TabContainer.CurrentTab == 4)
+        if (TabContainer.CurrentTab == TabMarkings)
             ShowCatalog();
     }
 
@@ -174,7 +175,7 @@ public sealed partial class HumanoidProfileEditor
                 !_markingManager.CanBeApplied(from.Group, Profile.Sex, entry.Item)))
                 continue;
 
-            if (entry.Name.Contains(query, StringComparison.OrdinalIgnoreCase) ||
+            if (entry.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) ||
                 entry.Item.ID.Contains(query, StringComparison.OrdinalIgnoreCase))
                 _results.Add(entry);
         }
@@ -283,7 +284,7 @@ public sealed partial class HumanoidProfileEditor
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
-        if (TabContainer.CurrentTab == 4 && VisibleInTree)
+        if (TabContainer.CurrentTab == TabMarkings && VisibleInTree)
             DrawCatalogWindow(false);
     }
 

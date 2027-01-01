@@ -19,8 +19,10 @@ public sealed partial class HumanoidProfileEditor
         "LegLeft", "LegRight", "FootLeft", "FootRight",
     ];
 
+    private static readonly string[] Accessories = ["ears", "tail-only", "wings"];
     private readonly HashSet<string> _unlinked = new();
     private ProtoId<OrganCategoryPrototype> _slot = "Head";
+    private string? _accessory;
 
     private void InitializeBodyControls()
     {
@@ -103,7 +105,7 @@ public sealed partial class HumanoidProfileEditor
 
         if (_slots.Count > 0 && !_slots.Contains(_slot))
             _slot = _slots[0];
-        if (TabContainer.CurrentTab == 5)
+        if (TabContainer.CurrentTab == TabParts)
             ShowParts();
     }
 
@@ -172,7 +174,7 @@ public sealed partial class HumanoidProfileEditor
             if (linked && slot.Id == pair + "Right")
                 continue;
 
-            var title = linked ? Loc.GetString($"custom-species-pair-{pair}") : Loc.GetString($"markings-organ-{slot.Id}");
+            var title = linked ? Loc.GetString($"custom-species-pair-{pair!.ToLowerInvariant()}") : Loc.GetString($"markings-organ-{slot.Id}");
             var row = new BoxContainer { SeparationOverride = 3, MinHeight = 34 };
             var active = _accessory == null && slot == _slot;
             if (active)
@@ -242,7 +244,9 @@ public sealed partial class HumanoidProfileEditor
         foreach (var source in _species)
         {
             var name = Loc.GetString(source.Name);
-            if (!(name + " " + source.ID).Contains(PartSearch.Text.Trim(), StringComparison.OrdinalIgnoreCase) ||
+            var query = PartSearch.Text.Trim();
+            if ((!name.Contains(query, StringComparison.CurrentCultureIgnoreCase) &&
+                !source.ID.Contains(query, StringComparison.OrdinalIgnoreCase)) ||
                 !visuals.TryGetPartSprite(source.ID, _slot, Profile.Sex, out var sprite, out _) ||
                 sprite.RsiPath == null || sprite.State == null)
                 continue;
@@ -253,9 +257,6 @@ public sealed partial class HumanoidProfileEditor
             PartItems.AddChild(tile);
         }
     }
-
-    private static readonly string[] Accessories = ["ears", "tail-only", "wings"];
-    private string? _accessory;
 
     private void ClearAccessory(string category)
     {
@@ -326,7 +327,7 @@ public sealed partial class HumanoidProfileEditor
         var query = PartSearch.Text.Trim();
         foreach (var item in items)
         {
-            if (!item.Name.Contains(query, StringComparison.OrdinalIgnoreCase) &&
+            if (!item.Name.Contains(query, StringComparison.CurrentCultureIgnoreCase) &&
                 !item.Item.ID.Contains(query, StringComparison.OrdinalIgnoreCase))
                 continue;
             var tile = MarkTile(item, TileHeight);

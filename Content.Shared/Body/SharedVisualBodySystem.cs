@@ -183,6 +183,7 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (!other.Layer.Equals(ent.Comp.Layer))
             return;
 
+        ent.Comp.HasCustomSprite = other.HasCustomSprite; // rat-edit Preserve donor override flag across clones.
         SetOrganAppearance(ent, other.Data, other.Displacement);
     }
 
@@ -209,9 +210,11 @@ public abstract partial class SharedVisualBodySystem : EntitySystem
         if (relevantData is not { } data)
             return;
 
-        // rat-edit Apply donor graphics before the upstream color pass. Never replace the physical organ.
+        // rat-edit start
+        // Apply donor graphics before the upstream color pass. Never replace the physical organ.
         if (args.Args.Character is { } character)
             ApplyCustomSprite(ent, character, category, data.Sex);
+        // rat-edit end
 
         ent.Comp.Profile = data;
 
@@ -375,12 +378,17 @@ public readonly record struct OrganCopyAppearanceEvent(EntityUid Organ);
 /// Raised on body entity when profiles are being applied to it
 /// </summary>
 [ByRefEvent]
+// rat-edit start
 public readonly record struct ApplyOrganProfileDataEvent(OrganProfileData? Base, Dictionary<ProtoId<OrganCategoryPrototype>, OrganProfileData>? Profiles,
-    Content.Shared.Preferences.HumanoidCharacterProfile? Character = null); // rat-edit
+    Content.Shared.Preferences.HumanoidCharacterProfile? Character = null);
+// rat-edit end
 
 /// <summary>
 /// Raised on body entity when a profile is being applied to it
 /// </summary>
 [ByRefEvent]
+// rat-edit start
+// Partial updates from mirrors retain unrelated layers.
 public readonly record struct ApplyOrganMarkingsEvent(Dictionary<ProtoId<OrganCategoryPrototype>, Dictionary<HumanoidVisualLayers, List<Marking>>> Markings,
-    bool Replace = false); // rat-edit Partial updates from mirrors retain unrelated layers.
+    bool Replace = false);
+// rat-edit end

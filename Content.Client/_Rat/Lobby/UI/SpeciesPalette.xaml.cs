@@ -46,6 +46,9 @@ public sealed partial class SpeciesPalette : BoxContainer
 
     public event Action? Expanded;
 
+    /// <summary>
+    /// Expands or collapses the detailed HSV picker panel and notifies listeners when opened.
+    /// </summary>
     public void Expand(bool open)
     {
         Edit.Pressed = Swatch.Pressed = Details.Visible = open;
@@ -53,12 +56,18 @@ public sealed partial class SpeciesPalette : BoxContainer
             Expanded?.Invoke();
     }
 
+    /// <summary>
+    /// Updates the displayed color when it differs from the current selection without raising <see cref="Changed"/>.
+    /// </summary>
     public void SyncColor(Color color)
     {
         if (Field.Selected.ToHexNoAlpha() != color.ToHexNoAlpha())
             SetColor(color);
     }
 
+    /// <summary>
+    /// Sets the active color and updates the restore baseline without raising <see cref="Changed"/>.
+    /// </summary>
     public void SetColor(Color color)
     {
         _original = color;

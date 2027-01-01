@@ -10,6 +10,14 @@ namespace Content.Client.Lobby.UI;
 
 public sealed partial class HumanoidProfileEditor
 {
+    private const int TabAppearance = 0;
+    private const int TabJobs = 1;
+    private const int TabAntags = 2;
+    private const int TabTraits = 3;
+    private const int TabMarkings = 4;
+    private const int TabParts = 5;
+    private const int TabFlavorText = 6;
+
     private readonly List<ProtoId<OrganCategoryPrototype>> _slots = new();
     private bool _refreshing;
 
@@ -130,8 +138,8 @@ public sealed partial class HumanoidProfileEditor
         if (!enabled)
             PartItems.RemoveAllChildren();
         _refreshing = false;
-        if ((!enabled && TabContainer.CurrentTab == 5) || TabContainer.CurrentTab >= TabContainer.ChildCount)
-            TabContainer.CurrentTab = 0;
+        if ((!enabled && TabContainer.CurrentTab == TabParts) || TabContainer.CurrentTab >= TabContainer.ChildCount)
+            TabContainer.CurrentTab = TabAppearance;
 
         EditorNavigation.RemoveAllChildren();
         void Page(int index, string key)
@@ -141,23 +149,23 @@ public sealed partial class HumanoidProfileEditor
             {
                 TabContainer.CurrentTab = index;
                 RefreshNavigationSelection(button);
-                if (index == 4)
+                if (index == TabMarkings)
                     ShowCatalog();
-                if (index == 5)
+                if (index == TabParts)
                     ShowParts();
             };
             EditorNavigation.AddChild(button);
         }
 
-        Page(0, "humanoid-profile-editor-appearance-tab");
+        Page(TabAppearance, "humanoid-profile-editor-appearance-tab");
         if (enabled)
-            Page(5, "custom-species-parts");
-        Page(4, "humanoid-profile-editor-markings-tab");
-        Page(3, "humanoid-profile-editor-traits-tab");
+            Page(TabParts, "custom-species-parts");
+        Page(TabMarkings, "humanoid-profile-editor-markings-tab");
+        Page(TabTraits, "humanoid-profile-editor-traits-tab");
         if (_flavorText != null)
-            Page(6, "humanoid-profile-editor-flavortext-tab");
-        Page(1, "humanoid-profile-editor-jobs-tab");
-        Page(2, "humanoid-profile-editor-antags-tab");
+            Page(TabFlavorText, "humanoid-profile-editor-flavortext-tab");
+        Page(TabJobs, "humanoid-profile-editor-jobs-tab");
+        Page(TabAntags, "humanoid-profile-editor-antags-tab");
 
         var traitFilter = Math.Max(0, TraitFilter.SelectedId);
         TraitFilter.Clear();

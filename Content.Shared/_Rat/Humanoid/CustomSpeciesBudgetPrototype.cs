@@ -33,8 +33,14 @@ public sealed partial class CustomSpeciesBudgetPrototype : IPrototype
     [DataField]
     public Dictionary<ProtoId<TraitPrototype>, int> Costs = new();
 
+    /// <summary>
+    /// Returns the point cost of a trait in custom species mode, falling back to <see cref="TraitPrototype.Cost"/>.
+    /// </summary>
     public int Cost(TraitPrototype trait) => Costs.GetValueOrDefault(trait.ID, trait.Cost);
 
+    /// <summary>
+    /// Computes the remaining point balance for the given traits after capping drawback credits at <see cref="MaxBonus"/>.
+    /// </summary>
     public long Balance(IEnumerable<ProtoId<TraitPrototype>> traits, IPrototypeManager prototypes)
     {
         long spent = 0;
@@ -54,6 +60,10 @@ public sealed partial class CustomSpeciesBudgetPrototype : IPrototype
         return Points + Math.Min(bonus, MaxBonus) - spent;
     }
 
+    /// <summary>
+    /// Mutates <paramref name="traits"/> in place, removing all positive-cost traits if the remaining balance is negative,
+    /// and returns the same list.
+    /// </summary>
     public List<ProtoId<TraitPrototype>> Affordable(List<ProtoId<TraitPrototype>> traits, IPrototypeManager prototypes)
     {
         if (Balance(traits, prototypes) < 0)

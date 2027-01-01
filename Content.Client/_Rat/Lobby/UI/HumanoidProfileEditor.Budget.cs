@@ -2,11 +2,15 @@ using Content.Client.Lobby.UI.Roles;
 using Content.Shared.Humanoid;
 using Content.Shared.Traits;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.Lobby.UI;
 
 public sealed partial class HumanoidProfileEditor
 {
+    private static readonly ProtoId<TraitCategoryPrototype> SpeechTraitsCategory = "SpeechTraits";
+    private static readonly ProtoId<TraitCategoryPrototype> DisabilitiesCategory = "Disabilities";
+
     private readonly Dictionary<TraitPreferenceSelector, TraitPrototype> _traitCards = new();
 
     private void UpdateBudget()
@@ -31,7 +35,7 @@ public sealed partial class HumanoidProfileEditor
     private bool MatchTrait(TraitPrototype trait)
     {
         var query = TraitSearch.Text.Trim();
-        if (!Loc.GetString(trait.Name).Contains(query, StringComparison.OrdinalIgnoreCase) &&
+        if (!Loc.GetString(trait.Name).Contains(query, StringComparison.CurrentCultureIgnoreCase) &&
             !trait.ID.Contains(query, StringComparison.OrdinalIgnoreCase))
             return false;
 
@@ -52,12 +56,11 @@ public sealed partial class HumanoidProfileEditor
             return;
 
         var row = new BoxContainer { SeparationOverride = 6 };
-        var icon = trait.Category?.Id switch
-        {
-            "SpeechTraits" => "scream",
-            "Disabilities" => "eyeclose",
-            _ => "manifest",
-        };
+        var icon = trait.Category == SpeechTraitsCategory
+            ? "scream"
+            : trait.Category == DisabilitiesCategory
+                ? "eyeclose"
+                : "manifest";
         var preview = new TextureRect { TexturePath = $"/Textures/Interface/Actions/{icon}.png" };
         if (trait.TraitGear is { } gear && _prototypeManager.TryIndex(gear, out var proto))
             preview.Texture = _sprite.Frame0(proto);

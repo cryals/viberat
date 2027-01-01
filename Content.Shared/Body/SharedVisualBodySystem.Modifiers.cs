@@ -66,6 +66,8 @@ public abstract partial class SharedVisualBodySystem
             var evt = new OrganCopyAppearanceEvent(sourceOrgan);
             RaiseLocalEvent(target, ref evt);
         }
+
+        CopyProportions(source.Owner, target.Owner); // rat-edit Preserve custom width/height scaling across clones.
     }
 
     /// <summary>
