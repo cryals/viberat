@@ -20,6 +20,11 @@ public sealed partial class VisualOrganComponent : Component
     public Enum Layer;
 
     /// <summary>
+    /// Prevents the base sex override from replacing the donor state until the original sprite is restored.
+    /// </summary>
+    [DataField, AutoNetworkedField] public bool HasCustomSprite; // rat-edit
+
+    /// <summary>
     /// The sprite data for the layer
     /// </summary>
     [DataField(required: true), AutoNetworkedField, AlwaysPushInheritance]
