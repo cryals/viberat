@@ -16,7 +16,7 @@ namespace Content.IntegrationTests.Tests.Chemistry;
 // To ensure volume(A) + volume(B) = volume(A+B)
 // reactions can change this assumption
 [TestOf(typeof(SharedSolutionContainerSystem))]
-public sealed class SolutionSystemTests : GameTest
+public sealed partial class SolutionSystemTests : GameTest // rat-edit
 {
     [TestPrototypes]
     private const string Prototypes = $@"
