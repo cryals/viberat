@@ -371,8 +371,7 @@ namespace Content.Server.Power.EntitySystems
                     }
 
                     // Enable / disable the battery if the state changed
-                    var currentCharge = _battery.GetCharge((uid, battery));
-                    var enableBattery = requireBattery && currentCharge > 0;
+                    var enableBattery = requireBattery && _battery.GetCharge((uid, battery)) > 0; // rat-edit
 
                     if (apcBattery.Enabled != enableBattery)
                     {

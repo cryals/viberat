@@ -168,12 +168,26 @@ public sealed partial class MetabolizerSystem : EntitySystem
 
         LookupSolution(ent, solutionData, true, out var transferSolution, out var transferSolutionEntity, out _);
 
-        // Copy the solution do not edit the original solution list
-        var list = solution.Contents.ToList();
+        // rat-edit start
+        // Event handlers can change the solution. Snapshot before raising the event, even for one reagent.
+        var single = solution.Contents.Count == 1;
+        var first = single ? solution.Contents[0] : default;
+        var list = single ? null : solution.Contents.ToList();
+        // rat-edit end
 
         // Collecting blood reagent for filtering
         var ev = new MetabolismExclusionEvent();
         RaiseLocalEvent(solutionOwner.Value, ref ev);
+
+        // rat-edit start
+        if (list == null)
+        {
+            if (ev.Reagents.Contains(first.Reagent))
+                return;
+
+            list = [first];
+        }
+        // rat-edit end
 
         // randomize the reagent list so we don't have any weird quirks
         // like alphabetical order or insertion order mattering for processing
