@@ -134,10 +134,10 @@ public sealed partial class HumanoidProfileEditor
             return;
 
         // rat-edit start
-        // Standard species retain the original slider or constrained RGB picker below.
-        SkinPalette.Visible = Profile.CustomSpecies != null;
-        if (SkinPalette.Visible)
+        // Custom species use the full HSV/HEX palette without strategy clamping.
+        if (Profile.CustomSpecies != null)
         {
+            SkinPalette.Visible = true;
             Skin.Visible = RgbSkinColorContainer.Visible = false;
             SkinPalette.SetColor(Profile.Appearance.SkinColor);
             return;
@@ -156,6 +156,7 @@ public sealed partial class HumanoidProfileEditor
                         Skin.Visible = true;
                         RgbSkinColorContainer.Visible = false;
                     }
+                    SkinPalette.Visible = false; // rat-edit
 
                     Skin.Value = strategy.ToUnary(Profile.Appearance.SkinColor);
 
@@ -163,13 +164,12 @@ public sealed partial class HumanoidProfileEditor
                 }
             case SkinColorationStrategyInput.Color:
                 {
-                    if (!RgbSkinColorContainer.Visible)
-                    {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
-                    }
-
-                    _rgbSkinColorSelector.Color = strategy.ClosestSkinColor(Profile.Appearance.SkinColor);
+                    // rat-edit start
+                    // Standard color-input species share the collapsible HSV/HEX palette, clamped to their strategy.
+                    Skin.Visible = RgbSkinColorContainer.Visible = false;
+                    SkinPalette.Visible = true;
+                    SkinPalette.SetColor(strategy.ClosestSkinColor(Profile.Appearance.SkinColor));
+                    // rat-edit end
 
                     break;
                 }
@@ -325,6 +325,7 @@ public sealed partial class HumanoidProfileEditor
                         Skin.Visible = true;
                         RgbSkinColorContainer.Visible = false;
                     }
+                    SkinPalette.Visible = false; // rat-edit
 
                     var color = strategy.FromUnary(Skin.Value);
 
@@ -335,13 +336,13 @@ public sealed partial class HumanoidProfileEditor
                 }
             case SkinColorationStrategyInput.Color:
                 {
-                    if (!RgbSkinColorContainer.Visible)
-                    {
-                        Skin.Visible = false;
-                        RgbSkinColorContainer.Visible = true;
-                    }
+                    // rat-edit start
+                    Skin.Visible = RgbSkinColorContainer.Visible = false;
+                    SkinPalette.Visible = true;
 
-                    var color = strategy.ClosestSkinColor(_rgbSkinColorSelector.Color);
+                    var color = strategy.ClosestSkinColor(Profile.Appearance.SkinColor);
+                    SkinPalette.SetColor(color);
+                    // rat-edit end
 
                     _markingsModel.SetOrganSkinColor(color);
                     Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));

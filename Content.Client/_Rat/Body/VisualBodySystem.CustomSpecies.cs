@@ -7,8 +7,8 @@ public sealed partial class VisualBodySystem
 {
     [Dependency] private ClientEyeBlinkingSystem _eyeBlinking = default!;
 
-    protected override void OnCustomEyelidsChanged(Entity<EyeBlinkingComponent> ent)
+    protected override void OnCustomEyelidsChanged(Entity<EyeBlinkingComponent> ent, Color skinColor)
     {
-        _eyeBlinking.RefreshCustomEyelids(ent);
+        _eyeBlinking.RefreshCustomEyelids(ent, skinColor);
     }
 }

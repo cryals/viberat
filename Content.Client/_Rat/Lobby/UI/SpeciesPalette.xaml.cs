@@ -57,12 +57,16 @@ public sealed partial class SpeciesPalette : BoxContainer
     }
 
     /// <summary>
-    /// Updates the displayed color when it differs from the current selection without raising <see cref="Changed"/>.
+    /// Updates the displayed color when it differs from the current selection without raising <see cref="Changed"/>
+    /// or overwriting the restore baseline.
     /// </summary>
     public void SyncColor(Color color)
     {
         if (Field.Selected.ToHexNoAlpha() != color.ToHexNoAlpha())
-            SetColor(color);
+        {
+            Field.Hsv = Color.ToHsv(color);
+            Refresh(false);
+        }
     }
 
     /// <summary>

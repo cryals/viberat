@@ -29,7 +29,7 @@ public sealed partial class HumanoidProfileEditor
                 if (_markingsModel.GetMarking(entry.Slot, entry.Layer, entry.Item.ID) is { } updated)
                     palette.SyncColor(updated.MarkingColors[channel]);
             };
-            var label = IoCManager.Resolve<ILocalizationManager>().TryGetString(layer.GetLocId(entry.Item.ID), out var name)
+            var label = Loc.TryGetString(layer.GetLocId(entry.Item.ID), out var name)
                 ? name : $"{entry.Name} {i + 1}";
             MarkColors.AddChild(new Label { Text = label });
             MarkColors.AddChild(palette);

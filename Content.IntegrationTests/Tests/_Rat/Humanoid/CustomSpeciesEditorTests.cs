@@ -97,11 +97,20 @@ public sealed class CustomSpeciesEditorTests : GameTest
             editor.FindControl<LineEdit>("CatalogSearch").SetText("", invokeEvent: true);
             var grid = editor.FindControl<GridContainer>("CatalogItems");
             Assert.That(editor.FindControl<BoxContainer>("Filters").ChildCount, Is.EqualTo(9));
+            Assert.That(editor.FindControl<OptionButton>("SourceFilter").Visible, Is.True);
+            Assert.That(editor.FindControl<OptionButton>("TraitFilter").ItemCount, Is.EqualTo(5));
             Assert.That(grid.Columns, Is.EqualTo(3));
             Assert.That(grid.ChildCount, Is.InRange(16, 48));
             editor.SetProfile(human, 1);
             Assert.That(palette.Visible, Is.False);
+            Assert.That(editor.FindControl<OptionButton>("SourceFilter").Visible, Is.False);
+            Assert.That(editor.FindControl<OptionButton>("TraitFilter").ItemCount, Is.EqualTo(2));
             Assert.That(editor.FindControl<LineEdit>("SpeciesName").Text, Is.Empty);
+            var moth = HumanoidCharacterProfile.DefaultWithSpecies("Moth");
+            editor.SetProfile(moth, 2);
+            Assert.That(palette.Visible, Is.True);
+            palette.FindControl<LineEdit>("Hex").SetText("#000000", invokeEvent: true);
+            Assert.That(editor.Profile!.Appearance.SkinColor.ToHexNoAlpha(), Is.Not.EqualTo("#000000"));
             editor.Orphan();
         });
     }

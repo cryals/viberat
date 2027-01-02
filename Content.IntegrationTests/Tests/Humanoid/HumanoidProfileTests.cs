@@ -88,10 +88,15 @@ public sealed class HumanoidProfileTests : GameTest
             var head = organs.Single(o => o.Comp.Layer is HumanoidVisualLayers.Head).Comp;
             Assert.That(head.Data.RsiPath, Does.Contain("Moth"));
             Assert.That(SComp<HumanoidProfileComponent>(body).Species.Id, Is.EqualTo("Human"));
+            LoadDependencies(out var clone, out _);
+            _visualBody.CopyAppearanceFrom(body, clone);
+            Assert.That(scale.GetSpriteScale(clone), Is.EqualTo(new System.Numerics.Vector2(0.8f, 1.2f)));
             profile.CustomSpecies = null;
             _visualBody.ApplyProfileTo(body, profile);
             Assert.That(head.Data.RsiPath, Does.Contain("Human"));
             Assert.That(scale.GetSpriteScale(body), Is.EqualTo(System.Numerics.Vector2.One));
+            _visualBody.CopyAppearanceFrom(body, clone);
+            Assert.That(scale.GetSpriteScale(clone), Is.EqualTo(System.Numerics.Vector2.One));
         });
     }
     // rat-edit end

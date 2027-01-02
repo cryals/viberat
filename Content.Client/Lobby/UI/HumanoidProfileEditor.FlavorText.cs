@@ -32,7 +32,7 @@ public sealed partial class HumanoidProfileEditor
             if (_flavorText == null)
                 return;
 
-            if (TabContainer.CurrentTab == 6) TabContainer.CurrentTab = 0; // rat-edit
+            if (TabContainer.CurrentTab == TabFlavorText) TabContainer.CurrentTab = TabAppearance; // rat-edit
             TabContainer.RemoveChild(_flavorText);
             _flavorText.OnFlavorTextChanged -= OnFlavorTextChange;
             _flavorText.Dispose();

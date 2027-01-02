@@ -73,6 +73,8 @@ public sealed partial class HumanoidProfileEditor
             row.AddChild(new Label
             {
                 Text = $"{-cost:+0;-0;0}",
+                MinWidth = 26,
+                Align = Label.AlignMode.Right,
                 FontColorOverride = cost < 0 ? Color.LightGreen : cost > 0 ? Color.Salmon : Color.Gray,
             });
         }

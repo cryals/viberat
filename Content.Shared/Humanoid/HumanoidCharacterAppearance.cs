@@ -177,8 +177,10 @@ public sealed partial class HumanoidCharacterAppearance : IEquatable<HumanoidCha
         {
             var coloration = proto.Index(speciesProto.SkinColoration);
             var organs = markingManager.GetOrgans(species);
-            // rat-edit Keep Wizden skin strategies for standard species. Custom skin only strips alpha.
-            skinColor = custom ? ClampColor(skinColor) : coloration.Strategy.EnsureVerified(skinColor); // rat-edit
+            // rat-edit start
+            // Keep Wizden skin strategies for standard species. Custom skin only strips alpha.
+            skinColor = custom ? ClampColor(skinColor) : coloration.Strategy.EnsureVerified(skinColor);
+            // rat-edit end
 
             foreach (var (organ, _) in appearance.Markings)
             {

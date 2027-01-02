@@ -11,7 +11,7 @@
         <Button Name="Edit" Text="{Loc 'custom-species-edit'}" ToggleMode="True"/>
         <Button Name="Restore" Text="{Loc 'custom-species-reset'}"/>
     </BoxContainer>
-    <BoxContainer Name="Details" Orientation="Vertical" Visible="False" MaxWidth="520" HorizontalAlignment="Left" MinWidth="350">
+    <BoxContainer Name="Details" Orientation="Vertical" Visible="False" MaxWidth="520" HorizontalAlignment="Left" MinWidth="260">
         <ui:SpeciesColorField Name="Field" MinHeight="148" HorizontalExpand="True"/>
         <BoxContainer SeparationOverride="4">
             <Label Text="HEX" VerticalAlignment="Center"/>

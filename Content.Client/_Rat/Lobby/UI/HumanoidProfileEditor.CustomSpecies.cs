@@ -3,6 +3,7 @@ using System.Linq;
 using Content.Client.Localizations;
 using Content.Shared.Body;
 using Content.Shared.Humanoid;
+using Content.Shared.Humanoid.Prototypes;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Prototypes;
 
@@ -79,13 +80,23 @@ public sealed partial class HumanoidProfileEditor
         };
         SkinPalette.Changed += color =>
         {
-            if (Profile?.CustomSpecies == null)
+            if (Profile == null)
                 return;
+
+            if (Profile.CustomSpecies == null)
+            {
+                var skin = _prototypeManager.Index<SpeciesPrototype>(Profile.Species).SkinColoration;
+                var strategy = _prototypeManager.Index(skin).Strategy;
+                if (strategy.InputType != SkinColorationStrategyInput.Color)
+                    return;
+
+                color = strategy.ClosestSkinColor(color);
+                SkinPalette.SyncColor(color);
+            }
 
             Profile = Profile.WithCharacterAppearance(Profile.Appearance.WithSkinColor(color));
             _markingsModel.SetOrganSkinColor(color);
             ReloadProfilePreview();
-            SetDirty();
         };
         InitializeBodyControls();
         TraitSearch.OnTextChanged += _ => RefreshTraits();
@@ -167,9 +178,12 @@ public sealed partial class HumanoidProfileEditor
         Page(TabJobs, "humanoid-profile-editor-jobs-tab");
         Page(TabAntags, "humanoid-profile-editor-antags-tab");
 
-        var traitFilter = Math.Max(0, TraitFilter.SelectedId);
+        var traitFilters = enabled
+            ? new[] { "all", "selected", "positive", "negative", "neutral" }
+            : new[] { "all", "selected" };
+        var traitFilter = Math.Clamp(TraitFilter.SelectedId, 0, traitFilters.Length - 1);
         TraitFilter.Clear();
-        foreach (var filter in new[] { "all", "selected", "positive", "negative", "neutral" })
+        foreach (var filter in traitFilters)
             TraitFilter.AddItem(Loc.GetString("custom-species-" + filter));
         TraitFilter.SelectId(traitFilter);
 

@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Shared.Body;
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
+using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Localization;
 using Robust.Shared.Graphics.RSI;
@@ -60,6 +61,7 @@ public sealed partial class HumanoidProfileEditor
 
     private void UpdateCatalogFilters()
     {
+        SourceFilter.Visible = Profile?.CustomSpecies != null;
         SourceFilter.Clear();
         SourceFilter.AddItem(Loc.GetString("custom-species-sources"), 0);
         for (var i = 0; i < _species.Count; i++)
@@ -77,7 +79,6 @@ public sealed partial class HumanoidProfileEditor
 
     private void LoadCatalog()
     {
-        var loc = IoCManager.Resolve<ILocalizationManager>();
         foreach (var (slot, data) in _markingsModel.OrganData)
         {
             var group = _prototypeManager.Index(data.Group);
@@ -88,7 +89,7 @@ public sealed partial class HumanoidProfileEditor
 
                 foreach (var item in _markingManager.MarkingsByLayerAndGroupAndSex(layer, data.Group, Profile!.Sex).Values)
                 {
-                    if (loc.TryGetString($"marking-{item.ID}", out var name))
+                    if (Loc.TryGetString($"marking-{item.ID}", out var name))
                         _catalog.Add(new CatalogEntry(slot, item, name));
                 }
             }
@@ -101,7 +102,8 @@ public sealed partial class HumanoidProfileEditor
                 continue;
 
             var row = new BoxContainer { SeparationOverride = 3, MinHeight = 34 };
-            var button = new Button { Text = Loc.GetString("custom-species-" + key), ToggleMode = true,
+            var title = Loc.GetString("custom-species-" + key);
+            var button = new Button { Text = title, ToolTip = title, ClipText = true, ToggleMode = true,
                 Pressed = _filter == key, HorizontalExpand = true };
             button.OnPressed += _ => SelectCategory(key);
             var prev = new Button { Text = "◀" };
@@ -110,7 +112,12 @@ public sealed partial class HumanoidProfileEditor
             next.OnPressed += _ => CycleMark(key, 1);
             row.AddChild(button);
             row.AddChild(prev);
-            var value = new BoxContainer { HorizontalExpand = true, SizeFlagsStretchRatio = 1.15f };
+            var value = new BoxContainer
+            {
+                HorizontalExpand = true,
+                SizeFlagsStretchRatio = 1.15f,
+                MouseFilter = Control.MouseFilterMode.Pass,
+            };
             row.AddChild(value);
             row.AddChild(next);
             _categories.Add(key, (button, value));

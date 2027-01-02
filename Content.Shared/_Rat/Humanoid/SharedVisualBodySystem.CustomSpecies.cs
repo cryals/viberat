@@ -44,10 +44,18 @@ public abstract partial class SharedVisualBodySystem
     private void CopyProportions(EntityUid source, EntityUid target)
     {
         if (!TryComp<VisualBodyComponent>(source, out var sourceBody) ||
-            !TryComp<VisualBodyComponent>(target, out var targetBody) ||
-            sourceBody.ScaleBeforeCustomization is not { } original ||
-            original.X == 0f || original.Y == 0f)
+            !TryComp<VisualBodyComponent>(target, out var targetBody))
             return;
+
+        if (sourceBody.ScaleBeforeCustomization is not { } original || original.X == 0f || original.Y == 0f)
+        {
+            if (targetBody.ScaleBeforeCustomization is { } targetOriginal)
+            {
+                _scaleVisuals.SetSpriteScale(target, targetOriginal);
+                targetBody.ScaleBeforeCustomization = null;
+            }
+            return;
+        }
 
         var factor = _scaleVisuals.GetSpriteScale(source) / original;
         targetBody.ScaleBeforeCustomization ??= _scaleVisuals.GetSpriteScale(target);
@@ -57,35 +65,37 @@ public abstract partial class SharedVisualBodySystem
     }
 
     /// <summary>
-    /// Refreshes client-only eyelid layers when a local entity's donor eyes change.
+    /// Refreshes client-only eyelid layers and color when a local entity's donor eyes or skin color change.
     /// </summary>
-    protected virtual void OnCustomEyelidsChanged(Entity<EyeBlinkingComponent> ent)
+    protected virtual void OnCustomEyelidsChanged(Entity<EyeBlinkingComponent> ent, Color skinColor)
     {
     }
 
     private void ApplyCustomSprite(Entity<VisualOrganComponent> ent, Content.Shared.Preferences.HumanoidCharacterProfile character,
         ProtoId<OrganCategoryPrototype> slot, Sex sex)
     {
-        if (!ent.Comp.HasCustomSprite && character.CustomSpecies?.Parts.ContainsKey(slot) != true)
-            return;
-
-        var donor = character.CustomSpecies?.Parts.GetValueOrDefault(slot, character.Species) ?? character.Species;
-        if (!TryGetPartSprite(donor, slot, sex, out var sprite, out var layer) || !layer.Equals(ent.Comp.Layer))
-            return;
-
-        ent.Comp.HasCustomSprite = donor != character.Species;
-        SetOrganAppearance(ent, sprite, ent.Comp.Displacement);
-
-        // Only borrow eyelid graphics. Blink timing and status effects belong to the recipient.
-        if (slot == EyesCategory && TryComp<EyeBlinkingComponent>(ent, out var eyes) &&
-            _marking.GetOrgans(donor).TryGetValue(slot, out var source))
+        if (ent.Comp.HasCustomSprite || character.CustomSpecies?.Parts.ContainsKey(slot) == true)
         {
-            eyes.EyelidsSprite = ProtoMan.Index(source).TryComp<EyeBlinkingComponent>(out var donorEyes, Factory)
-                ? donorEyes.EyelidsSprite
-                : null;
-            Dirty(ent, eyes);
-            OnCustomEyelidsChanged((ent, eyes));
+            var donor = character.CustomSpecies?.Parts.GetValueOrDefault(slot, character.Species) ?? character.Species;
+            if (TryGetPartSprite(donor, slot, sex, out var sprite, out var layer) && layer.Equals(ent.Comp.Layer))
+            {
+                ent.Comp.HasCustomSprite = donor != character.Species;
+                SetOrganAppearance(ent, sprite, ent.Comp.Displacement);
+
+                // Only borrow eyelid graphics. Blink timing and status effects belong to the recipient.
+                if (slot == EyesCategory && TryComp<EyeBlinkingComponent>(ent, out var donorEyeTarget) &&
+                    _marking.GetOrgans(donor).TryGetValue(slot, out var source))
+                {
+                    donorEyeTarget.EyelidsSprite = ProtoMan.Index(source).TryComp<EyeBlinkingComponent>(out var donorEyes, Factory)
+                        ? donorEyes.EyelidsSprite
+                        : null;
+                    Dirty(ent, donorEyeTarget);
+                }
+            }
         }
+
+        if (slot == EyesCategory && TryComp<EyeBlinkingComponent>(ent, out var eyes))
+            OnCustomEyelidsChanged((ent, eyes), character.Appearance.SkinColor);
     }
 
     /// <summary>

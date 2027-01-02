@@ -226,7 +226,15 @@ public sealed partial class HumanoidProfileEditor
             next.OnPressed += _ => CyclePart(slot, 1);
             row.AddChild(prev);
             var name = Loc.GetString(_prototypeManager.Index(Donor(slot)).Name);
-            row.AddChild(new Label { Text = name, ToolTip = name, SetWidth = 94, ClipText = true, Align = Label.AlignMode.Center });
+            row.AddChild(new Label
+            {
+                Text = name,
+                ToolTip = name,
+                SetWidth = 94,
+                ClipText = true,
+                Align = Label.AlignMode.Center,
+                MouseFilter = Control.MouseFilterMode.Pass,
+            });
             row.AddChild(next);
             PartRows.AddChild(row);
         }
@@ -294,7 +302,7 @@ public sealed partial class HumanoidProfileEditor
         var current = items.FirstOrDefault(Selected);
         var active = _accessory == category;
         var row = new BoxContainer { SeparationOverride = 3, MinHeight = 34 };
-        var choose = new Button { Text = title, ToggleMode = true, Pressed = active, HorizontalExpand = true };
+        var choose = new Button { Text = title, ToolTip = title, ClipText = true, ToggleMode = true, Pressed = active, HorizontalExpand = true };
         choose.OnPressed += _ =>
         {
             _accessory = category;
@@ -314,7 +322,12 @@ public sealed partial class HumanoidProfileEditor
         row.AddChild(choose);
         row.AddChild(new Control { MinWidth = 24 });
         row.AddChild(prev);
-        row.AddChild(new TileCaption(current == null ? none : ShortName(current)) { SetWidth = 94, ToolTip = current?.Name });
+        row.AddChild(new TileCaption(current == null ? none : ShortName(current))
+        {
+            SetWidth = 94,
+            ToolTip = current?.Name,
+            MouseFilter = Control.MouseFilterMode.Pass,
+        });
         row.AddChild(next);
         PartRows.AddChild(row);
         if (!active)
