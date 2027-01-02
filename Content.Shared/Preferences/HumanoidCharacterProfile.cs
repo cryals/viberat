@@ -23,6 +23,7 @@ using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
 using Robust.Shared;
 using YamlDotNet.RepresentationModel;
+using Content.Shared._Rat.Factions; // rat-edit
 
 namespace Content.Shared.Preferences
 {
@@ -130,6 +131,15 @@ namespace Content.Shared.Preferences
         public PreferenceUnavailableMode PreferenceUnavailable { get; private set; } =
             PreferenceUnavailableMode.SpawnAsOverflow;
 
+        // rat-edit start
+        /// <summary>
+        /// Permanently bound character faction chosen during character creation.
+        /// Null means the character has not joined a faction yet.
+        /// </summary>
+        [DataField]
+        public ProtoId<CharacterFactionPrototype>? Faction { get; set; }
+        // rat-edit end
+
         public HumanoidCharacterProfile(
             string name,
             string flavortext,
@@ -144,7 +154,8 @@ namespace Content.Shared.Preferences
             PreferenceUnavailableMode preferenceUnavailable,
             HashSet<ProtoId<AntagPrototype>> antagPreferences,
             HashSet<ProtoId<TraitPrototype>> traitPreferences,
-            Dictionary<string, RoleLoadout> loadouts)
+            Dictionary<string, RoleLoadout> loadouts,
+            ProtoId<CharacterFactionPrototype>? faction = null) // rat-edit
         {
             Name = name;
             FlavorText = flavortext;
@@ -160,6 +171,7 @@ namespace Content.Shared.Preferences
             _antagPreferences = antagPreferences;
             _traitPreferences = traitPreferences;
             _loadouts = loadouts;
+            Faction = faction; // rat-edit
 
             var hasHighPrority = false;
             foreach (var (key, value) in _jobPriorities)
@@ -191,7 +203,8 @@ namespace Content.Shared.Preferences
                 other.PreferenceUnavailable,
                 new HashSet<ProtoId<AntagPrototype>>(other.AntagPreferences),
                 new HashSet<ProtoId<TraitPrototype>>(other.TraitPreferences),
-                new Dictionary<string, RoleLoadout>(other.Loadouts))
+                new Dictionary<string, RoleLoadout>(other.Loadouts),
+                other.Faction) // rat-edit
         {
         }
 
@@ -370,6 +383,7 @@ namespace Content.Shared.Preferences
             profile.Age = (randomizeCfg & RandomizeCfg.Age) != 0 ? RandomAge(speciesProto) : baseProfile.Age;
 
             profile.Appearance = HumanoidCharacterAppearance.Random(speciesProto, profile.Sex, randomizeCfg, baseProfile.Appearance);
+            profile.Faction = baseProfile.Faction; // rat-edit
 
             return profile;
         }
@@ -423,6 +437,13 @@ namespace Content.Shared.Preferences
         {
             return new(this) { Species = species };
         }
+
+        // rat-edit start
+        public HumanoidCharacterProfile WithFaction(ProtoId<CharacterFactionPrototype>? faction)
+        {
+            return new(this) { Faction = faction };
+        }
+        // rat-edit end
 
 
         public HumanoidCharacterProfile WithCharacterAppearance(HumanoidCharacterAppearance appearance)
@@ -619,6 +640,7 @@ namespace Content.Shared.Preferences
             if (Voice != other.Voice) return false;
             if (Gender != other.Gender) return false;
             if (Species != other.Species) return false;
+            if (Faction != other.Faction) return false; // rat-edit
             if (PreferenceUnavailable != other.PreferenceUnavailable) return false;
             if (SpawnPriority != other.SpawnPriority) return false;
             if (!_jobPriorities.SequenceEqual(other._jobPriorities)) return false;
@@ -728,8 +750,17 @@ namespace Content.Shared.Preferences
                 _ => SpawnPriorityPreference.None // Invalid enum values.
             };
 
+            // rat-edit start
+            var faction = Faction;
+            if (faction != null && !prototypeManager.HasIndex(faction.Value))
+                faction = null;
+            // rat-edit end
+
             var priorities = new Dictionary<ProtoId<JobPrototype>, JobPriority>(JobPriorities
-                .Where(p => prototypeManager.TryIndex<JobPrototype>(p.Key, out var job) && job.SetPreference && p.Value switch
+                .Where(p => prototypeManager.TryIndex<JobPrototype>(p.Key, out var job)
+                    && job.SetPreference
+                    && (job.Faction == null || job.Faction == faction) // rat-edit
+                    && p.Value switch
                 {
                     JobPriority.Never => false, // Drop never since that's assumed default.
                     JobPriority.Low => true,
@@ -765,6 +796,7 @@ namespace Content.Shared.Preferences
             Gender = gender;
             Appearance = appearance;
             SpawnPriority = spawnPriority;
+            Faction = faction; // rat-edit
 
             _jobPriorities.Clear();
 
@@ -880,6 +912,7 @@ namespace Content.Shared.Preferences
             hashCode.Add(Name);
             hashCode.Add(FlavorText);
             hashCode.Add(Species);
+            hashCode.Add(Faction); // rat-edit
             hashCode.Add(Age);
             hashCode.Add((int)Sex);
             hashCode.Add(Voice);

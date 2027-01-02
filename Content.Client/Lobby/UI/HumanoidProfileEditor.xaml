@@ -20,6 +20,18 @@
                             <RichTextLabel Name="WarningLabel" HorizontalExpand="False"
                                             VerticalExpand="True" MaxWidth="425"
                                             HorizontalAlignment="Left" />
+                            <!-- // rat-edit start -->
+                            <controls:Separator StyleClasses="LowDivider" Margin="0 6" />
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalExpand="True">
+                                <Label Name="FactionTitleLabel" VerticalAlignment="Center" />
+                                <Label Name="FactionValueLabel"
+                                       HorizontalExpand="True"
+                                       ClipText="True"
+                                       VerticalAlignment="Center" />
+                                <Button Name="FactionInfoButton" Visible="False" StyleClasses="ButtonSmall" />
+                                <Button Name="ChooseFactionButton" Visible="False" StyleClasses="ButtonSmall positive" />
+                            </BoxContainer>
+                            <!-- // rat-edit end -->
                         </BoxContainer>
                     </ui:HighlightedContainer>
                 </BoxContainer>

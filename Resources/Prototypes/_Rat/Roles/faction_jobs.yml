@@ -1,0 +1,62 @@
+# Example faction-bound roles (one per placeholder faction).
+# Specify `faction: <CharacterFactionPrototypeId>` on any job to restrict it to that faction.
+
+- type: job
+  id: FactionMajorAlphaOperative
+  name: job-name-faction-major-alpha-operative
+  description: job-description-faction-major-alpha-operative
+  playTimeTracker: JobFactionMajorAlphaOperative
+  faction: MajorFactionAlpha
+  startingGear: PassengerGear
+  icon: "JobIconCaptain"
+  supervisors: job-supervisors-everyone
+  access:
+  - Maintenance
+
+- type: job
+  id: FactionMajorBetaTrooper
+  name: job-name-faction-major-beta-trooper
+  description: job-description-faction-major-beta-trooper
+  playTimeTracker: JobFactionMajorBetaTrooper
+  faction: MajorFactionBeta
+  startingGear: PassengerGear
+  icon: "JobIconSecurityOfficer"
+  supervisors: job-supervisors-everyone
+  access:
+  - Maintenance
+
+- type: job
+  id: FactionMinorGammaCourier
+  name: job-name-faction-minor-gamma-courier
+  description: job-description-faction-minor-gamma-courier
+  playTimeTracker: JobFactionMinorGammaCourier
+  faction: MinorFactionGamma
+  startingGear: PassengerGear
+  icon: "JobIconCargoTechnician"
+  supervisors: job-supervisors-everyone
+  access:
+  - Maintenance
+
+- type: job
+  id: FactionMinorDeltaScrapper
+  name: job-name-faction-minor-delta-scrapper
+  description: job-description-faction-minor-delta-scrapper
+  playTimeTracker: JobFactionMinorDeltaScrapper
+  faction: MinorFactionDelta
+  startingGear: PassengerGear
+  icon: "JobIconShaftMiner"
+  supervisors: job-supervisors-everyone
+  access:
+  - Maintenance
+
+- type: job
+  id: FactionMinorEpsilonScout
+  name: job-name-faction-minor-epsilon-scout
+  description: job-description-faction-minor-epsilon-scout
+  playTimeTracker: JobFactionMinorEpsilonScout
+  faction: MinorFactionEpsilon
+  startingGear: PassengerGear
+  icon: "JobIconDetective"
+  supervisors: job-supervisors-everyone
+  access:
+  - Maintenance

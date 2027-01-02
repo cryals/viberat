@@ -31,6 +31,7 @@ namespace Content.Client.Lobby.UI
 
         public event Action<int>? SelectCharacter;
         public event Action<int>? DeleteCharacter;
+        public event Action? CreateCharacter; // rat-edit
 
         public CharacterSetupGui(HumanoidProfileEditor profileEditor)
         {
@@ -54,8 +55,17 @@ namespace Content.Client.Lobby.UI
 
             _createNewCharacterButton.OnPressed += args =>
             {
-                _preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random().WithJobFromCvar(_cfg));
-                ReloadCharacterPickers();
+                // rat-edit start
+                if (CreateCharacter != null)
+                {
+                    CreateCharacter.Invoke();
+                }
+                else
+                {
+                    _preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random().WithJobFromCvar(_cfg));
+                    ReloadCharacterPickers();
+                }
+                // rat-edit end
                 args.Event.Handle();
             };
 

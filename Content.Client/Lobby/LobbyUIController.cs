@@ -16,6 +16,7 @@ using Robust.Client.UserInterface.Controllers;
 using Robust.Shared.Configuration;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared._Rat.Factions; // rat-edit
 
 namespace Content.Client.Lobby;
 
@@ -116,6 +117,13 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
             {
                 _profileEditor.RefreshTraits();
             }
+
+            // rat-edit start
+            if (obj.WasModified<CharacterFactionPrototype>() || obj.WasModified<JobPrototype>())
+            {
+                RefreshFactionUi();
+            }
+            // rat-edit end
         }
     }
 
@@ -138,6 +146,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
     public void OnStateExited(LobbyState state)
     {
         PreviewPanel?.SetLoaded(false);
+        CloseFactionWindows(); // rat-edit
         _profileEditor?.Dispose();
         _characterSetup?.Dispose();
 
@@ -156,6 +165,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         profileEditor.SetProfile(
             _preferencesManager.Preferences?.SelectedCharacter,
             _preferencesManager.Preferences?.SelectedCharacterIndex);
+        ShowFactionSelectionIfNeeded(); // rat-edit
         return characterGui;
     }
 
@@ -209,6 +219,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         if (_profileEditor == null)
             return;
 
+        CloseFactionWindows(); // rat-edit
         _profileEditor.SetProfile(null, null);
         _profileEditor.Visible = false;
 
@@ -266,8 +277,13 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
             _markings);
 
         _profileEditor.OnOpenGuidebook += _guide.OpenHelp;
+        // rat-edit start
+        _profileEditor.OnOpenFactionSelection += OpenFactionSelectionWindow;
+        _profileEditor.OnOpenFactionDescription += OpenFactionDescriptionWindow;
+        // rat-edit end
 
         _characterSetup = new CharacterSetupGui(_profileEditor);
+        _characterSetup.CreateCharacter += CreateNewCharacterForSetup; // rat-edit
 
         _characterSetup.CloseButton.OnPressed += _ =>
         {
@@ -287,6 +303,7 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
 
         _characterSetup.SelectCharacter += args =>
         {
+            _dismissedFactionPromptSlot = null; // rat-edit
             _preferencesManager.SelectCharacter(args);
             ReloadCharacterSetup();
         };

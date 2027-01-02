@@ -1,0 +1,58 @@
+# Placeholder character factions for Ratgore.
+# Major factions appear in the prominent 2-column top section; minor factions appear in the 3-column section below.
+# Set `enabled: false` on any faction to grey out its card and disable joining.
+
+- type: characterFaction
+  id: MajorFactionAlpha
+  name: character-faction-major-alpha-name
+  summary: character-faction-major-alpha-summary
+  description: character-faction-major-alpha-description
+  factionType: Major
+  illustration: /Textures/_Rat/Interface/Factions/major_alpha.png
+  color: "#D4A037"
+  enabled: true
+  weight: 200
+
+- type: characterFaction
+  id: MajorFactionBeta
+  name: character-faction-major-beta-name
+  summary: character-faction-major-beta-summary
+  description: character-faction-major-beta-description
+  factionType: Major
+  illustration: /Textures/_Rat/Interface/Factions/major_beta.png
+  color: "#C84B4B"
+  enabled: true
+  weight: 100
+
+- type: characterFaction
+  id: MinorFactionGamma
+  name: character-faction-minor-gamma-name
+  summary: character-faction-minor-gamma-summary
+  description: character-faction-minor-gamma-description
+  factionType: Minor
+  illustration: /Textures/_Rat/Interface/Factions/minor_gamma.png
+  color: "#3D9991"
+  enabled: true
+  weight: 300
+
+- type: characterFaction
+  id: MinorFactionDelta
+  name: character-faction-minor-delta-name
+  summary: character-faction-minor-delta-summary
+  description: character-faction-minor-delta-description
+  factionType: Minor
+  illustration: /Textures/_Rat/Interface/Factions/minor_delta.png
+  color: "#CC7A35"
+  enabled: true
+  weight: 200
+
+- type: characterFaction
+  id: MinorFactionEpsilon
+  name: character-faction-minor-epsilon-name
+  summary: character-faction-minor-epsilon-summary
+  description: character-faction-minor-epsilon-description
+  factionType: Minor
+  illustration: /Textures/_Rat/Interface/Factions/minor_epsilon.png
+  color: "#8B72CC"
+  enabled: true
+  weight: 100

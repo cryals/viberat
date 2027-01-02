@@ -1,0 +1,54 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      MinSize="560 520"
+                      SetSize="650 610"
+                      Resizable="True">
+    <BoxContainer Orientation="Vertical" Margin="12 10 12 12" SeparationOverride="8" HorizontalExpand="True" VerticalExpand="True">
+        <!-- Header with faction name & type badge -->
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
+            <Label Name="FactionNameLabel"
+                   StyleClasses="LabelHeadingBigger"
+                   HorizontalExpand="True"
+                   ClipText="True"
+                   VerticalAlignment="Center" />
+            <PanelContainer Name="TierBadge" VerticalAlignment="Center">
+                <Label Name="TierBadgeLabel"
+                       Margin="8 3"
+                       StyleClasses="font-small"
+                       VerticalAlignment="Center" />
+            </PanelContainer>
+        </BoxContainer>
+
+        <RichTextLabel Name="TierExplanationLabel" HorizontalExpand="True" />
+
+        <!-- Disabled callout -->
+        <PanelContainer Name="DisabledNoticePanel" Visible="False" HorizontalExpand="True">
+            <RichTextLabel Name="DisabledNoticeLabel" Margin="10 6" HorizontalExpand="True" />
+        </PanelContainer>
+
+        <!-- Illustration -->
+        <PanelContainer Name="IllustrationFrame" MinSize="0 155" SetHeight="155" HorizontalExpand="True">
+            <TextureRect Name="IllustrationRect"
+                         HorizontalExpand="True"
+                         VerticalExpand="True"
+                         Stretch="KeepAspectCovered" />
+        </PanelContainer>
+
+        <!-- Scrollable details & roles -->
+        <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="0 0 6 0" HorizontalExpand="True">
+                <RichTextLabel Name="DescriptionLabel" HorizontalExpand="True" />
+                <controls:Separator StyleClasses="LowDivider" />
+                <Label Name="RolesHeadingLabel" StyleClasses="LabelSubHeading" />
+                <BoxContainer Name="RolesList" Orientation="Vertical" SeparationOverride="4" HorizontalExpand="True" />
+            </BoxContainer>
+        </ScrollContainer>
+
+        <controls:Separator StyleClasses="LowDivider" />
+
+        <BoxContainer Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Name="CloseWindowButton" StyleClasses="ButtonBig" MinWidth="120" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

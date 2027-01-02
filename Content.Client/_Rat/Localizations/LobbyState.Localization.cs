@@ -10,6 +10,7 @@ namespace Content.Client.Lobby
                 return;
 
             Lobby.ReloadLocalization();
+            _userInterfaceManager.GetUIController<LobbyUIController>().RefreshFactionLocalization();
             var lobbyNameCvar = _cfg.GetCVar(CCVars.ServerLobbyName);
             var serverName = _baseClient.GameInfo?.ServerName ?? string.Empty;
 

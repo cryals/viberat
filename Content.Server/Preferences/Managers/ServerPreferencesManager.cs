@@ -24,6 +24,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.Manager;
 using Robust.Shared.Utility;
+using Content.Shared._Rat.Factions; // rat-edit
 
 namespace Content.Server.Preferences.Managers
 {
@@ -177,6 +178,12 @@ namespace Content.Server.Preferences.Managers
                 loadouts[role.RoleName] = loadout;
             }
 
+            // rat-edit start
+            ProtoId<CharacterFactionPrototype>? faction = null;
+            if (!string.IsNullOrEmpty(profile.Faction) && _prototypeManager.HasIndex<CharacterFactionPrototype>(profile.Faction))
+                faction = profile.Faction;
+            // rat-edit end
+
             return new HumanoidCharacterProfile(
                 profile.CharacterName,
                 profile.FlavorText,
@@ -196,7 +203,8 @@ namespace Content.Server.Preferences.Managers
                 (PreferenceUnavailableMode) profile.PreferenceUnavailable,
                 antags.ToHashSet(),
                 traits.ToHashSet(),
-                loadouts
+                loadouts,
+                faction // rat-edit
             );
         }
 
@@ -260,6 +268,25 @@ namespace Content.Server.Preferences.Managers
 
             var curPrefs = prefsData.Prefs!;
             var session = _playerManager.GetSessionById(userId);
+
+            // rat-edit start
+            if (curPrefs.Characters.TryGetValue(slot, out var existingProfile) && existingProfile.Faction != null)
+            {
+                if (profile.Faction != existingProfile.Faction)
+                {
+                    _sawmill.Warning($"User {userId} attempted to change locked faction on slot {slot} from {existingProfile.Faction} to {profile.Faction}.");
+                    profile = profile.WithFaction(existingProfile.Faction);
+                }
+            }
+            else if (profile.Faction != null)
+            {
+                if (!_prototypeManager.TryIndex(profile.Faction.Value, out var factionProto) || !factionProto.Enabled)
+                {
+                    _sawmill.Warning($"User {userId} attempted to join unavailable or disabled faction {profile.Faction} on slot {slot}.");
+                    profile = profile.WithFaction(null);
+                }
+            }
+            // rat-edit end
 
             profile.EnsureValid(session, _dependencies);
 

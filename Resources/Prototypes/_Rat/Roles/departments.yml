@@ -1,0 +1,13 @@
+- type: department
+  id: Factions
+  name: department-Factions
+  description: department-Factions-description
+  color: "#D4A037"
+  weight: 150
+  ignoreForDepartmentFallback: true
+  roles:
+  - FactionMajorAlphaOperative
+  - FactionMajorBetaTrooper
+  - FactionMinorGammaCourier
+  - FactionMinorDeltaScrapper
+  - FactionMinorEpsilonScout

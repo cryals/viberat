@@ -12,6 +12,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
+using Content.Shared._Rat.Factions; // rat-edit
 
 namespace Content.Client.Players.PlayTimeTracking;
 
@@ -146,6 +147,12 @@ public sealed partial class JobRequirementsManager : ISharedPlaytimeManager
         // Check whitelist requirements
         if (!CheckWhitelist(job, out reason))
             return false;
+
+        // rat-edit start
+        // Check character faction requirements independently of playtime timers.
+        if (!_entManager.System<SharedCharacterFactionSystem>().IsJobAllowed(job, profile, out reason))
+            return false;
+        // rat-edit end
 
         // Check other role requirements
         var reqs = _entManager.System<SharedRoleSystem>().GetRoleRequirements(job);

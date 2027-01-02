@@ -40,6 +40,7 @@ namespace Content.Client.Lobby.UI
                     DefaultState.Visible = true;
                     RightSide.Visible = true;
                     JoinRoundStripeBack.AddChild(JoinRoundPanel);
+                    UserInterfaceManager.GetUIController<LobbyUIController>().CloseFactionWindows(); // rat-edit
                     break;
                 case LobbyGuiState.CharacterSetup:
                     CharacterSetupState.Visible = true;
@@ -52,8 +53,12 @@ namespace Content.Client.Lobby.UI
                         RightSide.Visible = false;
                     }
 
-                    var characterSetup = UserInterfaceManager.GetUIController<LobbyUIController>().ReloadCharacterSetup();
+                    // rat-edit start
+                    var lobbyController = UserInterfaceManager.GetUIController<LobbyUIController>();
+                    var characterSetup = lobbyController.ReloadCharacterSetup();
                     characterSetup.AttachJoinRoundPanel(JoinRoundPanel);
+                    lobbyController.OnCharacterSetupOpened();
+                    // rat-edit end
 
                     break;
             }

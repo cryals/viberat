@@ -146,6 +146,7 @@ namespace Content.Client.Lobby.UI
             NameEdit.IsValid = args => args.Length <= _maxNameLength;
             RandomizeUnlockedButton.OnPressed += args => { RandomizeProfile(); };
             WarningLabel.SetMarkup($"[color=red]{Loc.GetString("humanoid-profile-editor-naming-rules-warning")}[/color]");
+            InitializeFactionControls(); // rat-edit
 
             #endregion Name
 
@@ -376,6 +377,7 @@ namespace Content.Client.Lobby.UI
             JobOverride = null;
 
             UpdateNameEdit();
+            UpdateFactionControls(); // rat-edit
             UpdateFlavorTextEdit();
             UpdateSexControls();
             UpdateVoiceControls();

@@ -1,0 +1,69 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:factions="clr-namespace:Content.Client._Rat.Factions.UI"
+                      MinSize="940 680"
+                      SetSize="1200 820"
+                      Resizable="True">
+    <BoxContainer Orientation="Vertical" Margin="10 6 10 8" SeparationOverride="6" HorizontalExpand="True" VerticalExpand="True">
+        <!-- Permanent choice banner -->
+        <PanelContainer Name="PermanentNoticePanel" HorizontalExpand="True">
+            <RichTextLabel Name="PermanentWarningLabel" Margin="10 5" HorizontalExpand="True" />
+        </PanelContainer>
+
+        <!-- Two-tier faction showcase -->
+        <ScrollContainer HScrollEnabled="False" HorizontalExpand="True" VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" SeparationOverride="8" Margin="0 0 2 0" HorizontalExpand="True">
+                <!-- Major Factions Section (2) -->
+                <PanelContainer Name="MajorSectionPanel" HorizontalExpand="True">
+                    <BoxContainer Orientation="Vertical" Margin="9 6 9 8" SeparationOverride="5" HorizontalExpand="True">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
+                            <PanelContainer Name="MajorSectionBadge" VerticalAlignment="Center">
+                                <Label Name="MajorSectionBadgeLabel"
+                                       Margin="6 1"
+                                       StyleClasses="font-small"
+                                       VerticalAlignment="Center" />
+                            </PanelContainer>
+                            <Label Name="MajorSectionHeadingLabel"
+                                   StyleClasses="LabelHeading"
+                                   VerticalAlignment="Center" />
+                            <RichTextLabel Name="MajorSectionDescriptionLabel"
+                                           HorizontalExpand="True"
+                                           VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <factions:EqualColumnsContainer Name="MajorFactionsRow"
+                                                        Columns="2"
+                                                        HSeparation="10"
+                                                        VSeparation="8"
+                                                        HorizontalExpand="True" />
+                    </BoxContainer>
+                </PanelContainer>
+
+                <!-- Minor Factions Section (3) -->
+                <PanelContainer Name="MinorSectionPanel" HorizontalExpand="True">
+                    <BoxContainer Orientation="Vertical" Margin="9 6 9 8" SeparationOverride="5" HorizontalExpand="True">
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" HorizontalExpand="True">
+                            <PanelContainer Name="MinorSectionBadge" VerticalAlignment="Center">
+                                <Label Name="MinorSectionBadgeLabel"
+                                       Margin="6 1"
+                                       StyleClasses="font-small"
+                                       VerticalAlignment="Center" />
+                            </PanelContainer>
+                            <Label Name="MinorSectionHeadingLabel"
+                                   StyleClasses="LabelHeading"
+                                   VerticalAlignment="Center" />
+                            <RichTextLabel Name="MinorSectionDescriptionLabel"
+                                           HorizontalExpand="True"
+                                           VerticalAlignment="Center" />
+                        </BoxContainer>
+                        <factions:EqualColumnsContainer Name="MinorFactionsRow"
+                                                        Columns="3"
+                                                        HSeparation="8"
+                                                        VSeparation="8"
+                                                        HorizontalExpand="True" />
+                    </BoxContainer>
+                </PanelContainer>
+            </BoxContainer>
+        </ScrollContainer>
+    </BoxContainer>
+</controls:FancyWindow>

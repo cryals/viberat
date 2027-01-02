@@ -2,6 +2,7 @@ using System.IO;
 using Content.Client.Sprite;
 using Content.Shared.Preferences;
 using Robust.Client.UserInterface;
+using Content.Shared._Rat.Factions; // rat-edit
 
 namespace Content.Client.Lobby.UI;
 
@@ -41,6 +42,17 @@ public sealed partial class HumanoidProfileEditor
         {
             var profile = HumanoidCharacterProfile.FromStream(file, _playerManager.LocalSession!);
             var oldProfile = Profile;
+            // rat-edit start
+            if (oldProfile.Faction != null)
+            {
+                profile = profile.WithFaction(oldProfile.Faction);
+            }
+            else if (profile.Faction != null
+                     && !_entManager.System<SharedCharacterFactionSystem>().IsFactionJoinable(profile.Faction.Value))
+            {
+                profile = profile.WithFaction(null);
+            }
+            // rat-edit end
             SetProfile(profile, CharacterSlot);
 
             IsDirty = !profile.MemberwiseEquals(oldProfile);

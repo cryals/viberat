@@ -1,0 +1,56 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                HorizontalExpand="True"
+                VerticalExpand="True">
+    <BoxContainer Orientation="Vertical" SeparationOverride="0" HorizontalExpand="True" VerticalExpand="True">
+        <PanelContainer Name="AccentBar" MinHeight="4" HorizontalExpand="True" />
+        <BoxContainer Orientation="Vertical" Margin="9 6 9 8" SeparationOverride="5" HorizontalExpand="True" VerticalExpand="True">
+            <!-- Header row: name + compact status/tier badges -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="5" HorizontalExpand="True">
+                <Label Name="NameLabel"
+                       StyleClasses="LabelHeading"
+                       HorizontalExpand="True"
+                       ClipText="True"
+                       VerticalAlignment="Center" />
+                <PanelContainer Name="DisabledBadge" Visible="False" VerticalAlignment="Center">
+                    <Label Name="DisabledBadgeLabel"
+                           Margin="5 1"
+                           StyleClasses="font-small"
+                           VerticalAlignment="Center" />
+                </PanelContainer>
+                <PanelContainer Name="TierBadge" VerticalAlignment="Center">
+                    <Label Name="TierBadgeLabel"
+                           Margin="6 1"
+                           StyleClasses="font-small"
+                           VerticalAlignment="Center" />
+                </PanelContainer>
+            </BoxContainer>
+
+            <!-- Full-bleed illustration -->
+            <PanelContainer Name="IllustrationFrame" HorizontalExpand="True">
+                <TextureRect Name="IllustrationRect"
+                             HorizontalExpand="True"
+                             VerticalExpand="True"
+                             Stretch="KeepAspectCovered" />
+            </PanelContainer>
+
+            <!-- Short summary -->
+            <RichTextLabel Name="SummaryLabel"
+                           HorizontalExpand="True"
+                           VerticalExpand="True" />
+
+            <controls:Separator StyleClasses="LowDivider" />
+
+            <!-- Action buttons -->
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6" HorizontalExpand="True">
+                <Button Name="DescriptionButton"
+                        HorizontalExpand="True"
+                        SizeFlagsStretchRatio="1" />
+                <Button Name="JoinButton"
+                        HorizontalExpand="True"
+                        SizeFlagsStretchRatio="1" />
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</PanelContainer>

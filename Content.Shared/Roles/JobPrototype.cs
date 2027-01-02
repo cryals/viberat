@@ -5,6 +5,7 @@ using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
+using Content.Shared._Rat.Factions; // rat-edit
 
 namespace Content.Shared.Roles;
 
@@ -143,6 +144,14 @@ public sealed partial class JobPrototype : IPrototype, IInheritingPrototype
     /// </summary>
     [DataField]
     public List<ProtoId<GuideEntryPrototype>>? Guides;
+
+    // rat-edit start
+    /// <summary>
+    /// Optional character faction required to select or spawn into this job.
+    /// </summary>
+    [DataField]
+    public ProtoId<CharacterFactionPrototype>? Faction;
+    // rat-edit end
 }
 
 /// <summary>

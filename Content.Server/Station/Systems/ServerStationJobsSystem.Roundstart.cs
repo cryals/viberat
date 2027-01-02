@@ -12,6 +12,7 @@ using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
+using Content.Shared._Rat.Factions; // rat-edit
 
 namespace Content.Server.Station.Systems;
 
@@ -21,6 +22,7 @@ public sealed partial class ServerStationJobsSystem
     [Dependency] private IBanManager _banManager = default!;
     [Dependency] private SharedJobSystem _jobs = default!;
     [Dependency] private AntagSelectionSystem _antag = default!;
+    [Dependency] private SharedCharacterFactionSystem _factions = default!; // rat-edit
 
     private int GetJobWeight(EntityUid station, JobPrototype job)
     {
@@ -288,7 +290,10 @@ public sealed partial class ServerStationJobsSystem
             foreach (var station in givenStations)
             {
                 // Pick a random overflow job from that station and remove banned roles
-                var overflows = GetOverflowJobs(station).Where(job => bannedRoles == null || !bannedRoles.Contains(job.Id)).ToList();
+                var overflows = GetOverflowJobs(station)
+                    .Where(job => (bannedRoles == null || !bannedRoles.Contains(job.Id))
+                        && _factions.IsJobAllowed(job, profile, out _)) // rat-edit
+                    .ToList();
                 _random.Shuffle(overflows);
 
                 // Stations with no overflow slots should simply get skipped over.

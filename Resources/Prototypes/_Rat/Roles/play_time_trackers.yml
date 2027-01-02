@@ -1,0 +1,14 @@
+- type: playTimeTracker
+  id: JobFactionMajorAlphaOperative
+
+- type: playTimeTracker
+  id: JobFactionMajorBetaTrooper
+
+- type: playTimeTracker
+  id: JobFactionMinorGammaCourier
+
+- type: playTimeTracker
+  id: JobFactionMinorDeltaScrapper
+
+- type: playTimeTracker
+  id: JobFactionMinorEpsilonScout

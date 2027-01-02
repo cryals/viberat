@@ -39,6 +39,13 @@ public sealed partial class CharacterPickerButton : ContainerButton
         Group = group;
         var description = profile.Name;
 
+        // rat-edit start
+        if (profile.Faction is { } factionId && prototypeManager.TryIndex(factionId, out var factionProto))
+        {
+            description = $"{description}\n{Loc.GetString(factionProto.Name)}";
+        }
+        // rat-edit end
+
         View.LoadPreview(profile);
 
         var highPriorityJob = profile.JobPriorities.SingleOrDefault(p => p.Value == JobPriority.High).Key;
