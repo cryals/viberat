@@ -397,7 +397,7 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
             var chunksInRange = ChunkingSys.GetChunksForSession(playerSession, ChunkSize, ChunkIndexPool, ChunkViewerPool);
             var previouslySent = LastSentChunks[playerSession];
 
-            var ev = new GasOverlayUpdateEvent();
+            GasOverlayUpdateEvent? ev = null; // rat-edit
 
             foreach (var (netGrid, oldIndices) in previouslySent)
             {
@@ -408,7 +408,7 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
 
                     // If grid was deleted then don't worry about sending it to the client.
                     if (!EntManager.TryGetEntity(netGrid, out var gridId) || GridQuery.HasComp(gridId.Value))
-                        ev.RemovedChunks[netGrid] = oldIndices;
+                        (ev ??= new()).RemovedChunks[netGrid] = oldIndices; // rat-edit
                     else
                     {
                         oldIndices.Clear();
@@ -429,7 +429,7 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
                 if (old.Count == 0)
                     ChunkIndexPool.Return(old);
                 else
-                    ev.RemovedChunks.Add(netGrid, old);
+                    (ev ??= new()).RemovedChunks.Add(netGrid, old); // rat-edit
             }
 
             foreach (var (netGrid, gridChunks) in chunksInRange)
@@ -438,8 +438,7 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
                 if (!EntManager.TryGetEntity(netGrid, out var grid) || !EntManager.TryGetComponent(grid, out GasTileOverlayComponent? overlay))
                     continue;
 
-                List<GasOverlayChunk> dataToSend = new();
-                ev.UpdatedChunks[netGrid] = dataToSend;
+                List<GasOverlayChunk>? dataToSend = null; // rat-edit
 
                 previouslySent.TryGetValue(netGrid, out var previousChunks);
 
@@ -448,17 +447,16 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
                     if (!overlay.Chunks.TryGetValue(gIndex, out var value))
                         continue;
 
-                    // If the chunk was updated since we last sent it, send it again
-                    if (value.LastUpdate > LastSessionUpdate)
-                    {
-                        dataToSend.Add(value);
-                        continue;
-                    }
-
-                    // Always send it if we didn't previously send it
-                    if (previousChunks == null || !previousChunks.Contains(gIndex))
-                        dataToSend.Add(value);
+                    // rat-edit start
+                    if (value.LastUpdate > LastSessionUpdate || previousChunks == null || !previousChunks.Contains(gIndex))
+                        (dataToSend ??= new()).Add(value);
+                    // rat-edit end
                 }
+
+                // rat-edit start
+                if (dataToSend != null)
+                    (ev ??= new()).UpdatedChunks.Add(netGrid, dataToSend);
+                // rat-edit end
 
                 previouslySent[netGrid] = gridChunks;
                 if (previousChunks != null)
@@ -468,7 +466,7 @@ public sealed partial class GasTileOverlaySystem : SharedGasTileOverlaySystem
                 }
             }
 
-            if (ev.UpdatedChunks.Count != 0 || ev.RemovedChunks.Count != 0)
+            if (ev != null) // rat-edit
                 System.RaiseNetworkEvent(ev, playerSession.Channel);
         }
     }

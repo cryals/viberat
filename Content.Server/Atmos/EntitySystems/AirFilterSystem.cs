@@ -53,6 +53,11 @@ public sealed partial class AirFilterSystem : EntitySystem
             return;
 
         var ratio = MathF.Min(1f, args.dt * filter.TransferRate * _atmosphere.PumpSpeedup());
+        // rat-edit start
+        if (ratio <= 0f)
+            return;
+        // rat-edit end
+
         var removed = air.RemoveRatio(ratio);
         // nothing left to remove from the volume
         if (MathHelper.CloseToPercent(removed.TotalMoles, 0f))

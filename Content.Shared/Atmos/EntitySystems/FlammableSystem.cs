@@ -43,8 +43,13 @@ public abstract partial class FlammableSystem : EntitySystem
         }
         else
         {
-            ent.Comp.OnFire |= ignite;
-            DirtyField(ent, ent.Comp, nameof(FlammableComponent.OnFire));
+            // rat-edit start
+            if (ignite && !ent.Comp.OnFire)
+            {
+                ent.Comp.OnFire = true;
+                DirtyField(ent, ent.Comp, nameof(FlammableComponent.OnFire));
+            }
+            // rat-edit end
 
             UpdateAppearance((ent, ent.Comp, null));
         }
