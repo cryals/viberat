@@ -394,7 +394,7 @@ namespace Content.Client.Lobby.UI
             RefreshSpecies();
             RefreshTraits();
             RefreshFlavorText();
-            RefreshConstructor(); // rat-edit
+            RefreshConstructor(syncName: true); // rat-edit
             ReloadPreview();
 
             if (Profile != null)

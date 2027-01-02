@@ -63,7 +63,7 @@ public sealed partial class HumanoidProfileEditor
                 Profile.Sex, args.Pressed);
             UpdateSkinColor();
             UpdateMarkings();
-            RefreshConstructor();
+            RefreshConstructor(syncName: true);
             RefreshTraits();
             ReloadPreview();
         };
@@ -138,13 +138,15 @@ public sealed partial class HumanoidProfileEditor
         return valid;
     }
 
-    private void RefreshConstructor()
+    private void RefreshConstructor(bool syncName = false)
     {
         _refreshing = true;
         var enabled = Profile?.CustomSpecies != null;
+        var hasInvalidName = enabled && Profile!.CustomSpecies!.Name == "" && !string.IsNullOrWhiteSpace(SpeciesName.Text);
         UseCustom.Pressed = enabled;
         SpeciesName.Visible = enabled;
-        SpeciesName.Text = Profile?.CustomSpecies?.Name ?? "";
+        if (!enabled || syncName || !hasInvalidName)
+            SpeciesName.Text = Profile?.CustomSpecies?.Name ?? "";
         GeometryHint.Visible = enabled;
         if (!enabled)
             PartItems.RemoveAllChildren();

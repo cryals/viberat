@@ -11,6 +11,11 @@ public sealed partial class ClientEyeBlinkingSystem
     public void RefreshCustomEyelids(Entity<EyeBlinkingComponent> ent, Color skinColor)
     {
         SetEyelidsColor(ent, skinColor);
+        SyncEyelids(ent);
+    }
+
+    private void SyncEyelids(Entity<EyeBlinkingComponent> ent)
+    {
         if (ent.Comp.LastEyelidsSprite != ent.Comp.EyelidsSprite)
         {
             ent.Comp.LastEyelidsSprite = ent.Comp.EyelidsSprite;

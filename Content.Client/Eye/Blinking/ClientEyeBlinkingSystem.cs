@@ -46,17 +46,7 @@ public sealed partial class ClientEyeBlinkingSystem : EyeBlinkingSystem
     [SubscribeLocalEvent]
     private void OnAfterAutoHandleState(Entity<EyeBlinkingComponent> ent, ref AfterAutoHandleStateEvent args)
     {
-        if (ent.Comp.LastEyelidsSprite != ent.Comp.EyelidsSprite)
-        {
-            ent.Comp.LastEyelidsSprite = ent.Comp.EyelidsSprite;
-            ent.Comp.LastEyelidsColor = ent.Comp.EyelidsColor;
-            InitEyeBlinking(ent, GetActiveEntity(ent));
-        }
-        else if (ent.Comp.LastEyelidsColor != ent.Comp.EyelidsColor)
-        {
-            ent.Comp.LastEyelidsColor = ent.Comp.EyelidsColor;
-            UpdateEyelidsColor(ent, GetActiveEntity(ent));
-        }
+        SyncEyelids(ent); // rat-edit Share eyelid cache sync with local preview refresh.
 
         if (ent.Comp.Status != ent.Comp.LastStatus)
         {

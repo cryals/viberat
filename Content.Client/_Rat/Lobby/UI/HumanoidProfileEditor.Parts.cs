@@ -42,7 +42,10 @@ public sealed partial class HumanoidProfileEditor
         ResetPart.OnPressed += _ =>
         {
             if (_accessory != null)
-                SetAccessory(_accessory, null);
+            {
+                RestoreAccessory(_accessory);
+                ShowParts();
+            }
             else if (Profile != null)
                 SetPart(Profile.Species);
         };
@@ -54,7 +57,7 @@ public sealed partial class HumanoidProfileEditor
             Profile = Profile.Clone();
             Profile.CustomSpecies!.Parts.Clear();
             foreach (var category in Accessories)
-                ClearAccessory(category);
+                RestoreAccessory(category);
             _unlinked.Clear();
             ShowParts();
             ReloadProfilePreview();
@@ -271,6 +274,28 @@ public sealed partial class HumanoidProfileEditor
         // Include overlays hidden by search. Wings and tails occupy the same layer but are independent.
         foreach (var item in _catalog.Where(e => Category(e.Item) == category && Selected(e)).ToArray())
             _markingsModel.TryDeselectMarking(item.Slot, item.Layer, item.Item.ID);
+    }
+
+    private void RestoreAccessory(string category)
+    {
+        ClearAccessory(category);
+        if (Profile == null)
+            return;
+
+        var defaults = HumanoidCharacterAppearance.EnsureValid(new HumanoidCharacterAppearance(), Profile.Species, Profile.Sex);
+        foreach (var (slot, layers) in defaults.Markings)
+        {
+            foreach (var (layer, markings) in layers)
+            {
+                foreach (var marking in markings)
+                {
+                    if (!_markingManager.TryGetMarking(marking, out var proto) || Category(proto) != category)
+                        continue;
+
+                    _markingsModel.TrySelectMarking(slot, layer, proto.ID);
+                }
+            }
+        }
     }
 
     private void SetAccessory(string category, CatalogEntry? entry)

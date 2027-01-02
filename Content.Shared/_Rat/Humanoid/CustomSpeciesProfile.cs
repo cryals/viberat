@@ -96,6 +96,7 @@ public sealed partial class CustomSpeciesProfile
         Width = Math.Clamp(Width, MinSize, MaxSize);
         Height = Math.Clamp(Height, MinSize, MaxSize);
         Name = NormalizeName(Name);
+        Parts ??= new();
         var organs = markings.GetOrgans(species);
         foreach (var (slot, donor) in Parts.ToArray())
         {
