@@ -77,6 +77,8 @@ namespace Content.Server.NPC.Pathfinding
         /// </summary>
         private const int PathTickLimit = 256;
 
+        private readonly ParallelOptions _tickOptions = new(); // rat-edit
+
         private int _portalIndex;
         private readonly Dictionary<int, PathPortal> _portals = new();
 
@@ -104,12 +106,16 @@ namespace Content.Server.NPC.Pathfinding
             if (!_enabled)
                 return;
 
-            var options = new ParallelOptions()
-            {
-                MaxDegreeOfParallelism = _parallel.ParallelProcessCount,
-            };
+            // rat-edit start
+            _tickOptions.MaxDegreeOfParallelism = _parallel.ParallelProcessCount;
+            UpdateGrid(_tickOptions);
+            if (_pathRequests.Count != 0)
+                ProcessQueuedRequests(_tickOptions);
+        }
 
-            UpdateGrid(options);
+        private void ProcessQueuedRequests(ParallelOptions options)
+        {
+            // rat-edit end
             _stopwatch.Restart();
             var amount = Math.Min(PathTickLimit, _pathRequests.Count);
             var results = ArrayPool<PathResult>.Shared.Rent(amount);

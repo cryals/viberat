@@ -261,6 +261,11 @@ public abstract partial class SharedConveyorController : VirtualController
                 continue;
 
             anyConveyors = true;
+            // rat-edit start
+            if (!(conveyor.Speed > bestSpeed) || !CanRun(conveyor))
+                continue;
+            // rat-edit end
+
             var otherFixture = contact.OtherFixture(entity.Owner);
             var otherTransform = PhysicsSystem.GetPhysicsTransform(other);
 
@@ -268,11 +273,10 @@ public abstract partial class SharedConveyorController : VirtualController
             if (!_fixtures.TestPoint(otherFixture.Item2.Shape, otherTransform, transform.Position))
                 continue;
 
-            if (conveyor.Speed > bestSpeed && CanRun(conveyor))
-            {
-                bestSpeed = conveyor.Speed;
-                bestConveyor = (other, conveyor);
-            }
+            // rat-edit start
+            bestSpeed = conveyor.Speed;
+            bestConveyor = (other, conveyor);
+            // rat-edit end
         }
 
         // If we have no touching contacts we shouldn't be using conveyed anyway so nuke it.
